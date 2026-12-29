@@ -1,6 +1,6 @@
 # DBMS Theory Question Bank — Section B: 3-Mark Questions (40)
 
-> **Exam Tip:** Every answer below has **6–8 clear, easy-to-remember points** with **bold keywords**. Write them neatly in bullet points in the exam for full marks.
+> **Exam Tip:** Every answer below has **6–8 clear, easy-to-remember points** with **bold keywords**. All **difference questions** are formatted in **side-by-side tables with a dividing line** — copy the same 2-column format with a center line in your exam!
 
 ---
 
@@ -18,49 +18,57 @@
 
 ## Q2. Differentiate between a strong entity and a weak entity.
 
-1. **Primary Key:** A **strong entity** has its own primary key; a **weak entity** does **not** have a complete primary key of its own.
-2. **Dependency:** A strong entity exists **independently**, whereas a weak entity **depends on a strong (owner) entity** to exist.
-3. **Notation:** Strong entity is drawn with a **single rectangle**; weak entity is drawn with a **double rectangle**.
-4. **Relationship Symbol:** Connected using a **single diamond** for strong entities, and a **double diamond** (identifying relationship) for weak entities.
-5. **Key Attribute:** Strong entity uses a **primary key** (solid underline); weak entity uses a **partial key / discriminator** (dashed underline).
-6. **Participation:** A weak entity always has **total participation** (double line) in its identifying relationship; a strong entity may have partial participation.
-7. **Example:** `Employee` is a strong entity, while `Dependent` (family member) is a weak entity that depends on `Employee`.
+| # | Basis | Strong Entity | Weak Entity |
+| :---: | :--- | :--- | :--- |
+| 1 | **Primary Key** | Has its **own** primary key. | Does **not** have a complete primary key of its own. |
+| 2 | **Dependency** | Exists **independently**. | **Depends on a strong (owner) entity** to exist. |
+| 3 | **ER Notation** | Drawn with a **single rectangle**. | Drawn with a **double rectangle**. |
+| 4 | **Relationship Symbol** | Connected using a **single diamond**. | Connected using a **double diamond** (identifying relationship). |
+| 5 | **Key Attribute** | Uses a **primary key** (solid underline). | Uses a **partial key / discriminator** (dashed underline). |
+| 6 | **Participation** | May have partial or total participation. | Always has **total participation** (double line). |
+| 7 | **Example** | `Employee` entity. | `Dependent` (family member) entity belonging to an `Employee`. |
 
 ---
 
 ## Q3. Differentiate between DELETE, TRUNCATE and DROP.
 
-1. **Command Type:** `DELETE` is **DML** (Data Manipulation Language), while `TRUNCATE` and `DROP` are **DDL** (Data Definition Language).
-2. **What It Removes:** `DELETE` removes **selected rows** (or all rows), `TRUNCATE` removes **all rows**, and `DROP` removes **both data and the entire table structure**.
-3. **WHERE Clause:** Only `DELETE` supports a `WHERE` clause to filter specific rows; `TRUNCATE` and `DROP` do not.
-4. **Rollback:** `DELETE` can usually be **rolled back** (inside a transaction); `TRUNCATE` and `DROP` are often auto-committed in many DBMS (PostgreSQL allows rolling back DDL too).
-5. **Speed:** `DELETE` is **slowest** (deletes row by row and logs each row); `TRUNCATE` and `DROP` are **very fast**.
-6. **Triggers:** `DELETE` **fires** delete triggers; `TRUNCATE` and `DROP` do **not** fire row-level delete triggers.
-7. **Table Existence:** After `DELETE` and `TRUNCATE`, the **empty table structure still exists**; after `DROP`, the **table no longer exists**.
+| # | Basis | DELETE | TRUNCATE | DROP |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | **Command Type** | **DML** (Data Manipulation). | **DDL** (Data Definition). | **DDL** (Data Definition). |
+| 2 | **What It Removes** | **Selected rows** (or all rows). | **All rows** from the table. | **Both data and table structure**. |
+| 3 | **WHERE Clause** | **Supported** (filters rows). | **Not supported**. | **Not supported**. |
+| 4 | **Rollback** | Can be **rolled back** inside a transaction. | Usually auto-committed (rollback supported in PostgreSQL). | Usually auto-committed (rollback supported in PostgreSQL). |
+| 5 | **Speed** | **Slowest** (row-by-row logging). | **Very fast** (deallocates pages). | **Very fast** (removes metadata). |
+| 6 | **Triggers** | **Fires** delete triggers. | Does **not** fire row delete triggers. | Does **not** fire row delete triggers. |
+| 7 | **Table Structure** | **Remains intact**. | **Remains intact** (empty table). | **Completely deleted** from DB. |
 
 ---
 
 ## Q4. Differentiate between the WHERE and HAVING clauses.
 
-1. **Purpose:** `WHERE` filters **individual rows**; `HAVING` filters **groups of rows**.
-2. **When Applied:** `WHERE` is applied **before** `GROUP BY`; `HAVING` is applied **after** `GROUP BY`.
-3. **Aggregate Functions:** `WHERE` **cannot** use aggregate functions (`SUM`, `AVG`, `COUNT`, etc.); `HAVING` **can** use them.
-4. **Dependency on GROUP BY:** `WHERE` works without `GROUP BY`; `HAVING` is normally used **with** `GROUP BY`.
-5. **SQL Statements:** `WHERE` can be used with `SELECT`, `UPDATE`, and `DELETE`; `HAVING` is used only with `SELECT`.
-6. **Performance:** Filtering early with `WHERE` reduces the number of rows before grouping, making the query **faster**.
-7. **Example:** `SELECT dept_id, COUNT(*) FROM Employee WHERE salary > 20000 GROUP BY dept_id HAVING COUNT(*) > 5;`
+| # | Basis | WHERE | HAVING |
+| :---: | :--- | :--- | :--- |
+| 1 | **Purpose** | Filters **individual rows**. | Filters **groups of rows**. |
+| 2 | **When Applied** | Applied **before** `GROUP BY`. | Applied **after** `GROUP BY`. |
+| 3 | **Aggregate Functions** | **Cannot** use `SUM`, `AVG`, `COUNT`, etc. | **Can** use aggregate functions. |
+| 4 | **Dependency on GROUP BY** | Works **without** `GROUP BY`. | Normally used **with** `GROUP BY`. |
+| 5 | **SQL Statements** | Used with `SELECT`, `UPDATE`, `DELETE`. | Used **only** with `SELECT`. |
+| 6 | **Performance** | Reduces rows early (**faster**). | Filters after grouping (slightly later). |
+| 7 | **Example** | `WHERE salary > 20000` | `HAVING COUNT(*) > 5` |
 
 ---
 
 ## Q5. Differentiate between INNER JOIN and LEFT JOIN.
 
-1. **Definition:** `INNER JOIN` returns **only matching rows** from both tables; `LEFT JOIN` (LEFT OUTER JOIN) returns **all rows from the left table** plus matching rows from the right table.
-2. **Unmatched Rows:** `INNER JOIN` **drops** unmatched rows from both tables; `LEFT JOIN` **keeps** unmatched rows from the left table.
-3. **NULL Values:** `INNER JOIN` does not add extra `NULL`s for non-matches; `LEFT JOIN` fills **right-table columns with `NULL`** when there is no match.
-4. **Row Count:** `INNER JOIN` returns **fewer or equal** rows compared to `LEFT JOIN`.
-5. **Use Case:** Use `INNER JOIN` when you need only valid pairs (e.g., employees who belong to a department).
-6. **Use Case (LEFT JOIN):** Use `LEFT JOIN` to find missing matches (e.g., departments with **no** employees using `WHERE e.emp_id IS NULL`).
-7. **Example:** `SELECT e.name, d.dept_name FROM Employee e LEFT JOIN Department d ON e.dept_id = d.dept_id;`
+| # | Basis | INNER JOIN | LEFT JOIN (LEFT OUTER JOIN) |
+| :---: | :--- | :--- | :--- |
+| 1 | **Result Rows** | Returns **only matching rows** from both tables. | Returns **all rows from left table** + matching right rows. |
+| 2 | **Unmatched Rows** | **Drops** unmatched rows from both tables. | **Keeps** unmatched rows from the left table. |
+| 3 | **NULL Values** | Does **not** insert `NULL` for non-matches. | Fills **right-table columns with `NULL`** when unmatched. |
+| 4 | **Row Count** | Returns **fewer or equal** rows than LEFT JOIN. | Returns **greater or equal** rows than INNER JOIN. |
+| 5 | **Best Use Case** | Getting only valid matched pairs (e.g., employees with depts). | Finding **missing matches** (e.g., depts with `WHERE e.emp_id IS NULL`). |
+| 6 | **Symmetry** | Order of tables does **not** change the result. | Order of tables **matters** (left vs right). |
+| 7 | **Example** | `FROM Emp e INNER JOIN Dept d ON e.dept_id = d.dept_id` | `FROM Dept d LEFT JOIN Emp e ON d.dept_id = e.dept_id` |
 
 ---
 
@@ -113,13 +121,16 @@
 
 ## Q10. What is an index? Differentiate between clustered and non-clustered indexes.
 
-1. **Index Definition:** An **index** is a special data structure (usually a **B-tree**) that speeds up data searching (`SELECT`), just like a book's index helps find a topic quickly.
-2. **Physical Order:** A **clustered index** changes and sorts the **actual physical order** of rows in the table; a **non-clustered index** does **not** change row order.
-3. **Count per Table:** A table can have **only one** clustered index, but **multiple** non-clustered indexes.
-4. **Storage:** In a clustered index, leaf nodes store the **actual table rows**; in a non-clustered index, leaf nodes store the **index key and a pointer** to the row.
-5. **Speed:** Clustered index is **faster** for range searches (`BETWEEN`, `<`, `>`); non-clustered index is slightly slower because it needs an extra lookup to fetch the row.
-6. **Extra Space:** Clustered index needs very **little extra space**; non-clustered index needs **separate storage space**.
-7. **Example:** In a dictionary, the alphabetical word order is a **clustered index**; a keyword index at the back of a textbook is a **non-clustered index**.
+> **Index:** A special data structure (usually a **B-tree**) that speeds up `SELECT` searches, just like an index at the back of a book helps locate topics quickly.
+
+| # | Basis | Clustered Index | Non-Clustered Index |
+| :---: | :--- | :--- | :--- |
+| 1 | **Physical Order** | **Sorts the actual physical order** of table rows. | Does **not** change the physical order of table rows. |
+| 2 | **Count per Table** | **Only 1** per table. | **Multiple** allowed per table. |
+| 3 | **Leaf Nodes Store** | **Actual table data rows**. | **Index key + pointer** to the actual row. |
+| 4 | **Search Speed** | **Faster** (especially for range queries `BETWEEN`, `<`, `>`). | Slightly slower (needs an extra lookup to fetch the row). |
+| 5 | **Extra Disk Space** | Needs very **little extra space**. | Needs **separate storage space** for the index. |
+| 6 | **Real-World Example** | Alphabetical word order in a **dictionary**. | **Topic index** at the back of a textbook. |
 
 ---
 
@@ -174,13 +185,15 @@
 
 ## Q15. Differentiate between partitioning and sharding.
 
-1. **Location:** **Partitioning** splits a large table inside a **single database server**; **sharding** splits data across **multiple separate servers/machines**.
-2. **Scaling Type:** Partitioning mainly improves **single-node performance and management**; sharding provides **horizontal scaling** (more storage, CPU, and RAM).
-3. **Complexity:** Partitioning is **simpler** to set up and manage; sharding is **more complex** (needs shard routing, cross-shard queries, and rebalancing).
-4. **Query Routing:** Partitioning is handled automatically by the DBMS on one server; sharding requires a **shard key** and routing logic to find the right server.
-5. **Joins & Transactions:** Local joins and ACID transactions are **easy** with partitioning; cross-shard joins and distributed transactions are **slow and hard** with sharding.
-6. **Fault Tolerance:** If the server goes down in partitioning, all partitions go down; in sharding, **only that shard** is affected while others keep working.
-7. **Example:** Splitting an `Orders` table by year (`2024`, `2025`, `2026`) on one PostgreSQL server is partitioning; storing Indian users on Server 1 and US users on Server 2 is sharding.
+| # | Basis | Partitioning | Sharding |
+| :---: | :--- | :--- | :--- |
+| 1 | **Location** | Splits a table inside a **single database server**. | Splits data across **multiple separate servers**. |
+| 2 | **Scaling Type** | Improves **single-node performance & management**. | Provides true **horizontal scaling** (more CPU/RAM/disk). |
+| 3 | **Complexity** | **Simpler** to set up and maintain. | **More complex** (routing, rebalancing, cross-shard ops). |
+| 4 | **Query Routing** | Handled **automatically** by DBMS on one server. | Requires a **shard key** and routing logic. |
+| 5 | **Joins & Transactions** | Local joins & ACID transactions are **easy and fast**. | Cross-shard joins & distributed transactions are **hard and slow**. |
+| 6 | **Fault Tolerance** | If server crashes, **all partitions** go down. | If one shard crashes, **other shards keep working**. |
+| 7 | **Example** | Splitting `Orders` by year on one PostgreSQL server. | Indian users on Server 1, US users on Server 2. |
 
 ---
 
@@ -234,13 +247,15 @@
 
 ## Q20. Differentiate between JSON and JSONB in PostgreSQL.
 
-1. **Storage Format:** `JSON` stores data as **plain exact text**; `JSONB` stores data in a **decomposed binary format**.
-2. **Insert Speed:** `JSON` is **faster to insert** (no extra conversion); `JSONB` is **slightly slower to insert** because it parses and converts text into binary.
-3. **Query Speed:** `JSONB` is **much faster to query**, because data is already parsed; `JSON` must re-parse the text on every query.
-4. **Indexing:** `JSONB` supports **GIN indexes** for very fast searching inside keys/values; `JSON` does **not** directly support GIN indexing.
-5. **Whitespace & Key Order:** `JSON` **preserves** exact spaces, key order, and duplicate keys; `JSONB` **removes** spaces, ignores key order, and keeps only the **last value** for duplicate keys.
-6. **Extra Operators:** `JSONB` supports powerful operators like containment (`@>`) and key-exists (`?`).
-7. **Recommendation:** PostgreSQL recommends using **`JSONB`** for almost all real-world applications.
+| # | Basis | JSON | JSONB |
+| :---: | :--- | :--- | :--- |
+| 1 | **Storage Format** | Stored as **exact plain text**. | Stored in **decomposed binary format**. |
+| 2 | **Insert Speed** | **Faster** to insert (no parsing conversion). | **Slightly slower** to insert (converts to binary). |
+| 3 | **Query Speed** | **Slower** (re-parses text on every query). | **Much faster** (already parsed). |
+| 4 | **GIN Indexing** | **Not directly supported**. | **Fully supported** (very fast key/value search). |
+| 5 | **Spaces & Key Order** | **Preserves** whitespace, key order, and duplicate keys. | **Removes** whitespace; ignores order; keeps **last duplicate key**. |
+| 6 | **Operators** | Basic JSON extraction operators only. | Supports extra operators like **`@>`** (contains) & **`?`** (key exists). |
+| 7 | **Recommendation** | Use only if exact raw text order must be kept. | **Recommended** for almost all real-world apps. |
 
 ---
 
@@ -293,37 +308,43 @@
 
 ## Q25. Give two differences between monolithic and microservices architecture.
 
-1. **Structure:** A **monolithic** app is built as **one single combined codebase/unit**; **microservices** split the app into **many small independent services**.
-2. **Deployment:** In a monolith, even a tiny change requires **redeploying the whole app**; in microservices, **only the changed service** is redeployed.
-3. **Scaling:** Monoliths must scale the **entire application** together; microservices allow scaling **only the busy services**.
-4. **Database:** Monoliths usually share **one single database**; microservices use **separate databases** per service.
-5. **Fault Tolerance:** One serious bug in a monolith can crash the **entire app**; in microservices, the failure is **isolated** to one service.
-6. **Tech Stack:** Monoliths generally use **one programming language/framework**; microservices can use **different languages/databases** for each service.
-7. **Complexity:** Monoliths are **easy to start** for small apps; microservices are better for **large teams and complex, high-traffic apps**.
+| # | Basis | Monolithic Architecture | Microservices Architecture |
+| :---: | :--- | :--- | :--- |
+| 1 | **Structure** | Built as **one single combined unit/codebase**. | Split into **many small independent services**. |
+| 2 | **Deployment** | Tiny change needs **redeploying the whole app**. | **Only the changed service** is redeployed. |
+| 3 | **Scaling** | Scales the **entire application** together. | Scales **only busy services** independently. |
+| 4 | **Database** | Uses **one single shared database**. | Uses **separate DB per service** (*Database-per-Service*). |
+| 5 | **Fault Tolerance** | One major bug can crash the **entire app**. | Failure is **isolated** to one service. |
+| 6 | **Tech Stack** | Usually **one language/framework**. | **Different languages/DBs** allowed per service. |
+| 7 | **Best For** | Small apps, startups, simple MVPs. | Large teams & high-traffic apps (Amazon, Netflix). |
 
 ---
 
 ## Q26. Differentiate between a super key and a candidate key.
 
-1. **Super Key Definition:** A **super key** is **any set of one or more attributes** that can uniquely identify every row in a table (it **may contain extra/unnecessary attributes**).
-2. **Candidate Key Definition:** A **candidate key** is a **minimal super key** — it uniquely identifies rows with **no unnecessary attributes**.
-3. **Subset Relationship:** **Every candidate key is a super key**, but **not every super key is a candidate key**.
-4. **Redundancy:** Removing any attribute from a **candidate key** breaks uniqueness; removing an extra attribute from a **super key** may still keep it unique.
-5. **Count:** Usually a table has **more super keys** than candidate keys.
-6. **Purpose:** Candidate keys are the final **candidates** eligible to be chosen as the **primary key**.
-7. **Example:** In `Student(roll_no, email, name)`, `{roll_no}` and `{email}` are **candidate keys**; `{roll_no, name}`, `{roll_no, email}`, and `{roll_no, email, name}` are **super keys**.
+| # | Basis | Super Key | Candidate Key |
+| :---: | :--- | :--- | :--- |
+| 1 | **Definition** | Any set of attributes that **uniquely identifies** a row. | A **minimal super key** with no extra attributes. |
+| 2 | **Extra Attributes** | **May contain** unnecessary attributes. | Contains **no redundant** attributes. |
+| 3 | **Relationship** | Not every super key is a candidate key. | **Every candidate key is a super key**. |
+| 4 | **Removing an Attribute** | May **still** remain unique after removing extras. | **Breaks uniqueness** if any attribute is removed. |
+| 5 | **Count** | Usually **more** super keys than candidate keys. | **Fewer** candidate keys. |
+| 6 | **Purpose** | Broad set of unique identifiers. | Pool from which the **Primary Key** is chosen. |
+| 7 | **Example** (`Student(roll, email, name)`) | `{roll, name}`, `{roll, email}`, `{roll, email, name}`. | `{roll}` and `{email}` only. |
 
 ---
 
 ## Q27. Differentiate between a primary key and a foreign key.
 
-1. **Role:** A **primary key (PK)** uniquely identifies each row in **its own table**; a **foreign key (FK)** links a row in one table to the **primary key of another table**.
-2. **NULL Values:** A primary key **cannot contain `NULL`** values; a foreign key **can contain `NULL`** values (unless `NOT NULL` is added).
-3. **Duplicate Values:** A primary key must be **strictly unique** (no duplicates); a foreign key **can have duplicate** values.
-4. **Count per Table:** A table can have **only one** primary key, but **multiple** foreign keys.
-5. **Integrity Type:** Primary key ensures **entity integrity**; foreign key ensures **referential integrity** (no orphan/invalid references).
-6. **Auto-Indexing:** Most DBMS automatically create a **unique index** on a primary key, but not always on a foreign key.
-7. **Example:** `dept_id` is the **PK** in `Department` and the **FK** in `Employee`.
+| # | Basis | Primary Key (PK) | Foreign Key (FK) |
+| :---: | :--- | :--- | :--- |
+| 1 | **Role** | Uniquely identifies rows in **its own table**. | Links to the **PK of another table**. |
+| 2 | **NULL Values** | **Cannot** contain `NULL`. | **Can** contain `NULL` (unless `NOT NULL` set). |
+| 3 | **Duplicates** | Must be **strictly unique** (no duplicates). | **Duplicates allowed**. |
+| 4 | **Count per Table** | **Only 1** per table. | **Multiple** allowed per table. |
+| 5 | **Integrity Type** | Ensures **entity integrity**. | Ensures **referential integrity**. |
+| 6 | **Auto-Index** | Automatically creates a **unique index**. | Usually **not** auto-indexed by default. |
+| 7 | **Example** | `dept_id` in `Department` table. | `dept_id` in `Employee` table. |
 
 ---
 
@@ -365,13 +386,16 @@
 
 ## Q31. State the condition for BCNF. How does it differ from 3NF?
 
-1. **BCNF Condition:** A relation is in **BCNF (Boyce-Codd Normal Form)** if for every non-trivial functional dependency **`X → Y`**, **`X` MUST be a super key**.
-2. **3NF Condition:** A relation is in **3NF** if for every non-trivial FD `X → Y`, **either** `X` is a super key **OR** `Y` is a **prime attribute** (part of some candidate key).
-3. **Strictness:** **BCNF is stricter** than 3NF; every table in BCNF is automatically in 3NF, but not vice versa.
-4. **Key Difference:** 3NF allows a **non-super-key** determinant if the right side is a prime attribute; **BCNF does not allow this exception**.
-5. **Dependency Preservation:** **3NF** decomposition is **always** lossless and dependency-preserving; **BCNF** is always lossless, but **may lose some FDs**.
-6. **Redundancy:** BCNF removes **all redundancy** caused by functional dependencies.
-7. **When Same:** If a table has only one candidate key (or no overlapping composite keys), 3NF and BCNF are usually the same.
+> **BCNF Condition:** A relation is in **BCNF** if for every non-trivial functional dependency **`X → Y`**, **`X` MUST be a super key**.
+
+| # | Basis | 3NF | BCNF |
+| :---: | :--- | :--- | :--- |
+| 1 | **Condition (`X → Y`)** | `X` is a super key **OR** `Y` is a **prime attribute**. | **`X` MUST be a super key** (no exception). |
+| 2 | **Strictness** | Less strict than BCNF. | **Stricter** than 3NF (every BCNF is 3NF). |
+| 3 | **Prime Attribute Rule** | Allows non-super-key LHS if RHS is **prime**. | **Does not allow** non-super-key LHS at all. |
+| 4 | **Dependency Preservation** | **Always** dependency-preserving. | **May lose** some functional dependencies. |
+| 5 | **Lossless Join** | **Always** lossless. | **Always** lossless. |
+| 6 | **Redundancy** | May still keep small FD-based redundancy. | Removes **all** FD-based redundancy. |
 
 ---
 
@@ -441,13 +465,15 @@
 
 ## Q37. Differentiate between the IN and EXISTS operators.
 
-1. **What It Checks:** `IN` compares a column value against a **list of values or subquery results**; `EXISTS` checks only whether a subquery returns **at least one row** (`TRUE`/`FALSE`).
-2. **Execution Stop:** `EXISTS` stops searching **as soon as the first matching row is found** (short-circuit); `IN` usually evaluates the full list/subquery.
-3. **Correlation:** `IN` is typically used with **non-correlated** subqueries; `EXISTS` is typically used with **correlated** subqueries.
-4. **NULL Handling:** **`NOT IN`** fails (returns no rows!) if the subquery contains **any `NULL`** value; **`NOT EXISTS`** handles `NULL`s **safely**.
-5. **Performance (Small vs Large):** `IN` is often faster when the **subquery result is small**; `EXISTS` is often faster when the **subquery table is large** and indexed.
-6. **SELECT Inside Subquery:** `IN` needs a **specific column** (`SELECT dept_id ...`); `EXISTS` ignores selected columns (`SELECT 1 ...`).
-7. **Example:** `WHERE EXISTS (SELECT 1 FROM Employee e WHERE e.dept_id = d.dept_id);`
+| # | Basis | IN | EXISTS |
+| :---: | :--- | :--- | :--- |
+| 1 | **What It Checks** | Compares column against a **list or subquery values**. | Checks if subquery returns **at least one row** (`TRUE`/`FALSE`). |
+| 2 | **Stop Behavior** | Usually scans the **full list/subquery**. | **Stops early** on the first matching row. |
+| 3 | **Subquery Type** | Mostly used with **non-correlated** subqueries. | Mostly used with **correlated** subqueries. |
+| 4 | **NULL Handling** | **`NOT IN`** breaks if subquery has **any `NULL`**. | **`NOT EXISTS`** handles `NULL`s **safely**. |
+| 5 | **Performance** | Faster when **subquery result is small**. | Faster when **subquery table is large** & indexed. |
+| 6 | **SELECT Column** | Needs a **specific column** (`SELECT dept_id`). | Ignores column (`SELECT 1` is enough). |
+| 7 | **Example** | `WHERE dept_id IN (SELECT dept_id FROM Dept)` | `WHERE EXISTS (SELECT 1 FROM Emp e WHERE e.dept_id = d.dept_id)` |
 
 ---
 
@@ -476,9 +502,11 @@
 
 ## Q40. Differentiate between a shared lock and an exclusive lock.
 
-1. **Purpose:** A **shared lock (S-lock)** is used for **reading** data; an **exclusive lock (X-lock)** is used for **writing/modifying** data (`INSERT`, `UPDATE`, `DELETE`).
-2. **Multiple Users:** **Multiple transactions** can hold a shared lock on the same row **at the same time**; **only one** transaction can hold an exclusive lock on a row at a time.
-3. **Compatibility:** **S + S is compatible** (allowed together). **S + X**, **X + S**, and **X + X are incompatible** (blocked).
-4. **Read/Write Access:** Under a shared lock, data can only be **read** (not modified); under an exclusive lock, the owner can **both read and write**.
-5. **SQL Examples:** Shared lock is acquired during read locking (`SELECT ... FOR SHARE`); exclusive lock is acquired during `UPDATE`, `DELETE`, or `SELECT ... FOR UPDATE`.
-6. **Goal:** Shared locks allow safe **parallel reading**; exclusive locks prevent **dirty reads and lost updates** during writes.
+| # | Basis | Shared Lock (S-Lock) | Exclusive Lock (X-Lock) |
+| :---: | :--- | :--- | :--- |
+| 1 | **Purpose** | Used for **reading** data. | Used for **writing/modifying** data. |
+| 2 | **Multiple Users** | **Multiple transactions** can hold it together. | **Only 1 transaction** can hold it at a time. |
+| 3 | **Compatibility** | **`S + S`** is allowed; `S + X` is blocked. | Blocks **both `S` and `X`** locks from others. |
+| 4 | **Access Allowed** | **Read only** (cannot modify). | **Both Read and Write**. |
+| 5 | **SQL Example** | `SELECT ... FOR SHARE;` | `UPDATE`, `DELETE`, `SELECT ... FOR UPDATE;` |
+| 6 | **Main Goal** | Safe **parallel reading**. | Prevents **dirty reads & lost updates**. |
