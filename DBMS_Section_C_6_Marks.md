@@ -160,12 +160,12 @@ flowchart LR
     ```
 13. **Performance Comparison:** Non-correlated subqueries are usually **faster** (run once), whereas correlated subqueries can be **slower** on huge tables unless indexed or rewritten as joins.
 
-| # | Basis | Non-Correlated Subquery | Correlated Subquery |
-| :---: | :--- | :--- | :--- |
-| 1 | **Dependency** | **Independent** of outer query. | **Depends** on outer query column. |
-| 2 | **Runs How Often** | Runs **only once**. | Runs **once per outer row**. |
-| 3 | **Can Run Alone?** | **Yes**. | **No** (needs outer table alias). |
-| 4 | **Speed** | Usually **faster**. | Can be **slower** without indexes. |
+| Non-Correlated Subquery | Correlated Subquery |
+| :--- | :--- |
+| **1. Dependency:** **Independent** of outer query. | **1. Dependency:** **Depends** on outer query column. |
+| **2. Runs How Often:** Runs **only once**. | **2. Runs How Often:** Runs **once per outer row**. |
+| **3. Can Run Alone?:** **Yes**. | **3. Can Run Alone?:** **No** (needs outer table alias). |
+| **4. Speed:** Usually **faster**. | **4. Speed:** Can be **slower** without indexes. |
 
 ---
 
@@ -320,12 +320,12 @@ stateDiagram-v2
     - Hash: `PARTITION BY HASH (user_id);` → `FOR VALUES WITH (MODULUS 4, REMAINDER 0);`
 13. **Partition Pruning:** When you run `SELECT * FROM orders WHERE order_date = '2026-03-10';`, PostgreSQL automatically scans **only `orders_2026`** and skips all other partitions!
 
-| # | Basis | Horizontal Partitioning | Vertical Partitioning |
-| :---: | :--- | :--- | :--- |
-| 1 | **Splits By** | **Rows** (same columns in each part). | **Columns** (different column sets). |
-| 2 | **Example** | `orders_2025` vs `orders_2026`. | Core profile vs large `photo_blob` table. |
-| 3 | **Joining Needed?** | Usually **no** (single partition read). | **Yes** (join via PK if both sets needed). |
-| 4 | **Best For** | Huge tables with millions of rows. | Wide tables with heavy/rarely used columns. |
+| Horizontal Partitioning | Vertical Partitioning |
+| :--- | :--- |
+| **1. Splits By:** **Rows** (same columns in each part). | **1. Splits By:** **Columns** (different column sets). |
+| **2. Example:** `orders_2025` vs `orders_2026`. | **2. Example:** Core profile vs large `photo_blob` table. |
+| **3. Joining Needed?:** Usually **no** (single partition read). | **3. Joining Needed?:** **Yes** (join via PK if both sets needed). |
+| **4. Best For:** Huge tables with millions of rows. | **4. Best For:** Wide tables with heavy/rarely used columns. |
 
 ---
 
@@ -394,15 +394,15 @@ stateDiagram-v2
 12. **Comparison — Tech Stack:** Monolith = usually **one language/framework**; Microservices = **polyglot** (best language/DB per service, e.g., Python for ML, Go for API).
 13. **Comparison — Complexity & When to Use:** Monolith is **simple to develop and test** (best for startups/small apps); Microservices add **DevOps/network complexity** (best for large teams and massive scale like Netflix, Amazon).
 
-| # | Basis | Monolithic Architecture | Microservices Architecture |
-| :---: | :--- | :--- | :--- |
-| 1 | **Structure** | Single combined codebase/unit. | Many small independent services. |
-| 2 | **Deployment** | Redeploy **whole app** for any change. | Deploy **only changed service**. |
-| 3 | **Scaling** | Scales **entire app** together. | Scales **only busy services**. |
-| 4 | **Database** | **One shared database**. | **Separate DB per service**. |
-| 5 | **Fault Tolerance** | One crash can stop the **whole app**. | Failure is **isolated** to one service. |
-| 6 | **Tech Stack** | Usually **one language/framework**. | **Different stacks** allowed per service. |
-| 7 | **Best For** | Small teams, startups, simple apps. | Large teams, high-traffic complex apps. |
+| Monolithic Architecture | Microservices Architecture |
+| :--- | :--- |
+| **1. Structure:** Single combined codebase/unit. | **1. Structure:** Many small independent services. |
+| **2. Deployment:** Redeploy **whole app** for any change. | **2. Deployment:** Deploy **only changed service**. |
+| **3. Scaling:** Scales **entire app** together. | **3. Scaling:** Scales **only busy services**. |
+| **4. Database:** **One shared database**. | **4. Database:** **Separate DB per service**. |
+| **5. Fault Tolerance:** One crash can stop the **whole app**. | **5. Fault Tolerance:** Failure is **isolated** to one service. |
+| **6. Tech Stack:** Usually **one language/framework**. | **6. Tech Stack:** **Different stacks** allowed per service. |
+| **7. Best For:** Small teams, startups, simple apps. | **7. Best For:** Large teams, high-traffic complex apps. |
 
 ---
 
@@ -548,12 +548,12 @@ flowchart LR
     - `R1` checks `A → B`, `R2` checks `A → C`, **but `B → C` is LOST** (cannot be checked without joining `R1` and `R2`).
 12. **3NF vs BCNF Summary:** **3NF** decomposition is **always lossless AND dependency-preserving**; **BCNF** is **always lossless**, but **sometimes not dependency-preserving**.
 
-| # | Basis | Lossless-Join Decomposition | Dependency-Preserving Decomposition |
-| :---: | :--- | :--- | :--- |
-| 1 | **Main Goal** | Joining back gives **exact original table** (`R1 ⋈ R2 = R`). | Every FD checked **without joining** tables. |
-| 2 | **Rule** | `R1 ∩ R2` is a **super key** of `R1` or `R2`. | `(F1 ∪ F2 ∪ ... ∪ Fn)+ = F+`. |
-| 3 | **Prevents** | **Spurious (fake)** extra rows. | Expensive joins during `INSERT`/`UPDATE`. |
-| 4 | **3NF / BCNF** | Guaranteed by **both 3NF and BCNF**. | Guaranteed by **3NF**; not always **BCNF**. |
+| Lossless-Join Decomposition | Dependency-Preserving Decomposition |
+| :--- | :--- |
+| **1. Main Goal:** Joining back gives **exact original table** (`R1 ⋈ R2 = R`). | **1. Main Goal:** Every FD checked **without joining** tables. |
+| **2. Rule:** `R1 ∩ R2` is a **super key** of `R1` or `R2`. | **2. Rule:** `(F1 ∪ F2 ∪ ... ∪ Fn)+ = F+`. |
+| **3. Prevents:** **Spurious (fake)** extra rows. | **3. Prevents:** Expensive joins during `INSERT`/`UPDATE`. |
+| **4. 3NF / BCNF:** Guaranteed by **both 3NF and BCNF**. | **4. 3NF / BCNF:** Guaranteed by **3NF**; not always **BCNF**. |
 
 ---
 
@@ -657,14 +657,14 @@ flowchart TD
 12. **When NOT to Use — Reason 3 (Low Cardinality Columns):** Columns with very few distinct values (e.g., `gender`, `is_active` boolean) return a huge share of rows, so the DBMS ignores the index and does a table scan anyway.
 13. **When NOT to Use — Reason 4 (Rarely Queried / Wide Columns):** Never index columns not used in `WHERE`/`JOIN`/`ORDER BY`, or huge `TEXT`/`BLOB` columns — they waste disk space and RAM.
 
-| # | Basis | B-Tree Index | Hash Index |
-| :---: | :--- | :--- | :--- |
-| 1 | **Data Structure** | Self-balancing **sorted tree**. | **Hash function + buckets** (unsorted). |
-| 2 | **Supported Operators** | `=`, `<`, `>`, `<=`, `>=`, `BETWEEN`, `LIKE 'abc%'`. | **Only equality (`=`)**. |
-| 3 | **Lookup Speed** | **`O(log n)`**. | **`O(1)`** average for exact match. |
-| 4 | **Sorting (`ORDER BY`)** | **Supported** (no extra sort needed). | **Not supported**. |
-| 5 | **Composite Columns** | **Supported** (leftmost prefix rule). | Full key match only. |
-| 6 | **Default in DBMS** | **Yes** (PostgreSQL & MySQL default). | No (used only for special equality cases). |
+| B-Tree Index | Hash Index |
+| :--- | :--- |
+| **1. Data Structure:** Self-balancing **sorted tree**. | **1. Data Structure:** **Hash function + buckets** (unsorted). |
+| **2. Supported Operators:** `=`, `<`, `>`, `<=`, `>=`, `BETWEEN`, `LIKE 'abc%'`. | **2. Supported Operators:** **Only equality (`=`)**. |
+| **3. Lookup Speed:** **`O(log n)`**. | **3. Lookup Speed:** **`O(1)`** average for exact match. |
+| **4. Sorting (`ORDER BY`):** **Supported** (no extra sort needed). | **4. Sorting (`ORDER BY`):** **Not supported**. |
+| **5. Composite Columns:** **Supported** (leftmost prefix rule). | **5. Composite Columns:** Full key match only. |
+| **6. Default in DBMS:** **Yes** (PostgreSQL & MySQL default). | **6. Default in DBMS:** No (used only for special equality cases). |
 
 ---
 
@@ -704,14 +704,14 @@ flowchart TD
 12. **How Failover Works (Heartbeat):** Cluster nodes send periodic **"heartbeat" signals**. If the primary stops responding for a set timeout, the cluster manager declares it dead, **promotes a standby node to Primary**, and updates routing/DNS.
 13. **Preventing Split-Brain:** Quorum/voting (**odd number of nodes**, e.g., 3 or 5) ensures two nodes don't both think they are the Primary at the same time (which would corrupt data).
 
-| # | Basis | Active-Passive Cluster | Active-Active Cluster |
-| :---: | :--- | :--- | :--- |
-| 1 | **Node Activity** | **1 active** Primary; others wait on standby. | **All nodes active** & serve traffic together. |
-| 2 | **Resource Utilization** | Lower (~50% idle standby hardware). | **High (~100% utilized)**. |
-| 3 | **Throughput** | Limited by single Primary for writes. | **Higher** (parallel read/write scaling). |
-| 4 | **Failover Downtime** | Short failover delay (seconds). | **Near-zero downtime**. |
-| 5 | **Cost & Complexity** | **Cheaper and simpler**. | **Costlier and complex** (conflict handling). |
-| 6 | **Best Use Case** | Banking / strict ACID OLTP systems. | Global e-commerce, social & multi-region apps. |
+| Active-Passive Cluster | Active-Active Cluster |
+| :--- | :--- |
+| **1. Node Activity:** **1 active** Primary; others wait on standby. | **1. Node Activity:** **All nodes active** & serve traffic together. |
+| **2. Resource Utilization:** Lower (~50% idle standby hardware). | **2. Resource Utilization:** **High (~100% utilized)**. |
+| **3. Throughput:** Limited by single Primary for writes. | **3. Throughput:** **Higher** (parallel read/write scaling). |
+| **4. Failover Downtime:** Short failover delay (seconds). | **4. Failover Downtime:** **Near-zero downtime**. |
+| **5. Cost & Complexity:** **Cheaper and simpler**. | **5. Cost & Complexity:** **Costlier and complex** (conflict handling). |
+| **6. Best Use Case:** Banking / strict ACID OLTP systems. | **6. Best Use Case:** Global e-commerce, social & multi-region apps. |
 
 ---
 
@@ -897,10 +897,10 @@ flowchart TD
 12. **How Locking Maintains Data Consistency — Prevents Dirty Reads:** Holding the **X-lock until `COMMIT` or `ROLLBACK`** (Strict 2PL) ensures no other transaction can read **uncommitted/half-done** values.
 13. **How Locking Maintains Data Consistency — Ensures Serializability:** Protocols like **Two-Phase Locking (2PL)** force concurrent transactions to produce the **exact same final result** as if they ran one by one in a clean sequence — preserving database integrity and balancing parallel speed.
 
-| # | Basis | Shared Lock (S-Lock) | Exclusive Lock (X-Lock) |
-| :---: | :--- | :--- | :--- |
-| 1 | **Purpose** | For **reading** data. | For **writing/modifying** data. |
-| 2 | **Multiple Holders** | **Multiple** transactions allowed together. | **Only 1** transaction at a time. |
-| 3 | **Compatibility** | `S + S` allowed; blocked by `X`. | Blocks **both `S` and `X`**. |
-| 4 | **Access Type** | Read only. | Both Read & Write. |
-| 5 | **SQL Example** | `SELECT ... FOR SHARE;` | `UPDATE`, `DELETE`, `SELECT ... FOR UPDATE;` |
+| Shared Lock (S-Lock) | Exclusive Lock (X-Lock) |
+| :--- | :--- |
+| **1. Purpose:** For **reading** data. | **1. Purpose:** For **writing/modifying** data. |
+| **2. Multiple Holders:** **Multiple** transactions allowed together. | **2. Multiple Holders:** **Only 1** transaction at a time. |
+| **3. Compatibility:** `S + S` allowed; blocked by `X`. | **3. Compatibility:** Blocks **both `S` and `X`**. |
+| **4. Access Type:** Read only. | **4. Access Type:** Both Read & Write. |
+| **5. SQL Example:** `SELECT ... FOR SHARE;` | **5. SQL Example:** `UPDATE`, `DELETE`, `SELECT ... FOR UPDATE;` |

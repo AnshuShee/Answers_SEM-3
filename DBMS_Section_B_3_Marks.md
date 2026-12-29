@@ -18,57 +18,71 @@
 
 ## Q2. Differentiate between a strong entity and a weak entity.
 
-| # | Basis | Strong Entity | Weak Entity |
-| :---: | :--- | :--- | :--- |
-| 1 | **Primary Key** | Has its **own** primary key. | Does **not** have a complete primary key of its own. |
-| 2 | **Dependency** | Exists **independently**. | **Depends on a strong (owner) entity** to exist. |
-| 3 | **ER Notation** | Drawn with a **single rectangle**. | Drawn with a **double rectangle**. |
-| 4 | **Relationship Symbol** | Connected using a **single diamond**. | Connected using a **double diamond** (identifying relationship). |
-| 5 | **Key Attribute** | Uses a **primary key** (solid underline). | Uses a **partial key / discriminator** (dashed underline). |
-| 6 | **Participation** | May have partial or total participation. | Always has **total participation** (double line). |
-| 7 | **Example** | `Employee` entity. | `Dependent` (family member) entity belonging to an `Employee`. |
+| Strong Entity | Weak Entity |
+| :--- | :--- |
+| **1. Primary Key:** Has its **own** primary key. | **1. Primary Key:** Does **not** have a complete primary key of its own. |
+| **2. Dependency:** Exists **independently**. | **2. Dependency:** **Depends on a strong (owner) entity** to exist. |
+| **3. ER Notation:** Drawn with a **single rectangle**. | **3. ER Notation:** Drawn with a **double rectangle**. |
+| **4. Relationship Symbol:** Connected using a **single diamond**. | **4. Relationship Symbol:** Connected using a **double diamond** (identifying relationship). |
+| **5. Key Attribute:** Uses a **primary key** (solid underline). | **5. Key Attribute:** Uses a **partial key / discriminator** (dashed underline). |
+| **6. Participation:** May have partial or total participation. | **6. Participation:** Always has **total participation** (double line). |
+| **7. Example:** `Employee` entity. | **7. Example:** `Dependent` (family member) entity belonging to an `Employee`. |
 
 ---
 
 ## Q3. Differentiate between DELETE, TRUNCATE and DROP.
 
-| # | Basis | DELETE | TRUNCATE | DROP |
-| :---: | :--- | :--- | :--- | :--- |
-| 1 | **Command Type** | **DML** (Data Manipulation). | **DDL** (Data Definition). | **DDL** (Data Definition). |
-| 2 | **What It Removes** | **Selected rows** (or all rows). | **All rows** from the table. | **Both data and table structure**. |
-| 3 | **WHERE Clause** | **Supported** (filters rows). | **Not supported**. | **Not supported**. |
-| 4 | **Rollback** | Can be **rolled back** inside a transaction. | Usually auto-committed (rollback supported in PostgreSQL). | Usually auto-committed (rollback supported in PostgreSQL). |
-| 5 | **Speed** | **Slowest** (row-by-row logging). | **Very fast** (deallocates pages). | **Very fast** (removes metadata). |
-| 6 | **Triggers** | **Fires** delete triggers. | Does **not** fire row delete triggers. | Does **not** fire row delete triggers. |
-| 7 | **Table Structure** | **Remains intact**. | **Remains intact** (empty table). | **Completely deleted** from DB. |
+**DELETE vs TRUNCATE**
+
+| DELETE | TRUNCATE |
+| :--- | :--- |
+| **1. Command Type:** **DML** (Data Manipulation). | **1. Command Type:** **DDL** (Data Definition). |
+| **2. What It Removes:** **Selected rows** (or all rows). | **2. What It Removes:** **All rows** from the table. |
+| **3. WHERE Clause:** **Supported** (filters rows). | **3. WHERE Clause:** **Not supported**. |
+| **4. Rollback:** Can be **rolled back** inside a transaction. | **4. Rollback:** Usually auto-committed (rollback supported in PostgreSQL). |
+| **5. Speed:** **Slowest** (row-by-row logging). | **5. Speed:** **Very fast** (deallocates pages). |
+| **6. Triggers:** **Fires** delete triggers. | **6. Triggers:** Does **not** fire row delete triggers. |
+| **7. Table Structure:** **Remains intact**. | **7. Table Structure:** **Remains intact** (empty table). |
+
+**TRUNCATE vs DROP**
+
+| TRUNCATE | DROP |
+| :--- | :--- |
+| **1. Command Type:** **DDL** (Data Definition). | **1. Command Type:** **DDL** (Data Definition). |
+| **2. What It Removes:** **All rows** from the table. | **2. What It Removes:** **Both data and table structure**. |
+| **3. WHERE Clause:** **Not supported**. | **3. WHERE Clause:** **Not supported**. |
+| **4. Rollback:** Usually auto-committed (rollback supported in PostgreSQL). | **4. Rollback:** Usually auto-committed (rollback supported in PostgreSQL). |
+| **5. Speed:** **Very fast** (deallocates pages). | **5. Speed:** **Very fast** (removes metadata). |
+| **6. Triggers:** Does **not** fire row delete triggers. | **6. Triggers:** Does **not** fire row delete triggers. |
+| **7. Table Structure:** **Remains intact** (empty table). | **7. Table Structure:** **Completely deleted** from DB. |
 
 ---
 
 ## Q4. Differentiate between the WHERE and HAVING clauses.
 
-| # | Basis | WHERE | HAVING |
-| :---: | :--- | :--- | :--- |
-| 1 | **Purpose** | Filters **individual rows**. | Filters **groups of rows**. |
-| 2 | **When Applied** | Applied **before** `GROUP BY`. | Applied **after** `GROUP BY`. |
-| 3 | **Aggregate Functions** | **Cannot** use `SUM`, `AVG`, `COUNT`, etc. | **Can** use aggregate functions. |
-| 4 | **Dependency on GROUP BY** | Works **without** `GROUP BY`. | Normally used **with** `GROUP BY`. |
-| 5 | **SQL Statements** | Used with `SELECT`, `UPDATE`, `DELETE`. | Used **only** with `SELECT`. |
-| 6 | **Performance** | Reduces rows early (**faster**). | Filters after grouping (slightly later). |
-| 7 | **Example** | `WHERE salary > 20000` | `HAVING COUNT(*) > 5` |
+| WHERE | HAVING |
+| :--- | :--- |
+| **1. Purpose:** Filters **individual rows**. | **1. Purpose:** Filters **groups of rows**. |
+| **2. When Applied:** Applied **before** `GROUP BY`. | **2. When Applied:** Applied **after** `GROUP BY`. |
+| **3. Aggregate Functions:** **Cannot** use `SUM`, `AVG`, `COUNT`, etc. | **3. Aggregate Functions:** **Can** use aggregate functions. |
+| **4. Dependency on GROUP BY:** Works **without** `GROUP BY`. | **4. Dependency on GROUP BY:** Normally used **with** `GROUP BY`. |
+| **5. SQL Statements:** Used with `SELECT`, `UPDATE`, `DELETE`. | **5. SQL Statements:** Used **only** with `SELECT`. |
+| **6. Performance:** Reduces rows early (**faster**). | **6. Performance:** Filters after grouping (slightly later). |
+| **7. Example:** `WHERE salary > 20000` | **7. Example:** `HAVING COUNT(*) > 5` |
 
 ---
 
 ## Q5. Differentiate between INNER JOIN and LEFT JOIN.
 
-| # | Basis | INNER JOIN | LEFT JOIN (LEFT OUTER JOIN) |
-| :---: | :--- | :--- | :--- |
-| 1 | **Result Rows** | Returns **only matching rows** from both tables. | Returns **all rows from left table** + matching right rows. |
-| 2 | **Unmatched Rows** | **Drops** unmatched rows from both tables. | **Keeps** unmatched rows from the left table. |
-| 3 | **NULL Values** | Does **not** insert `NULL` for non-matches. | Fills **right-table columns with `NULL`** when unmatched. |
-| 4 | **Row Count** | Returns **fewer or equal** rows than LEFT JOIN. | Returns **greater or equal** rows than INNER JOIN. |
-| 5 | **Best Use Case** | Getting only valid matched pairs (e.g., employees with depts). | Finding **missing matches** (e.g., depts with `WHERE e.emp_id IS NULL`). |
-| 6 | **Symmetry** | Order of tables does **not** change the result. | Order of tables **matters** (left vs right). |
-| 7 | **Example** | `FROM Emp e INNER JOIN Dept d ON e.dept_id = d.dept_id` | `FROM Dept d LEFT JOIN Emp e ON d.dept_id = e.dept_id` |
+| INNER JOIN | LEFT JOIN (LEFT OUTER JOIN) |
+| :--- | :--- |
+| **1. Result Rows:** Returns **only matching rows** from both tables. | **1. Result Rows:** Returns **all rows from left table** + matching right rows. |
+| **2. Unmatched Rows:** **Drops** unmatched rows from both tables. | **2. Unmatched Rows:** **Keeps** unmatched rows from the left table. |
+| **3. NULL Values:** Does **not** insert `NULL` for non-matches. | **3. NULL Values:** Fills **right-table columns with `NULL`** when unmatched. |
+| **4. Row Count:** Returns **fewer or equal** rows than LEFT JOIN. | **4. Row Count:** Returns **greater or equal** rows than INNER JOIN. |
+| **5. Best Use Case:** Getting only valid matched pairs (e.g., employees with depts). | **5. Best Use Case:** Finding **missing matches** (e.g., depts with `WHERE e.emp_id IS NULL`). |
+| **6. Symmetry:** Order of tables does **not** change the result. | **6. Symmetry:** Order of tables **matters** (left vs right). |
+| **7. Example:** `FROM Emp e INNER JOIN Dept d ON e.dept_id = d.dept_id` | **7. Example:** `FROM Dept d LEFT JOIN Emp e ON d.dept_id = e.dept_id` |
 
 ---
 
@@ -123,14 +137,14 @@
 
 > **Index:** A special data structure (usually a **B-tree**) that speeds up `SELECT` searches, just like an index at the back of a book helps locate topics quickly.
 
-| # | Basis | Clustered Index | Non-Clustered Index |
-| :---: | :--- | :--- | :--- |
-| 1 | **Physical Order** | **Sorts the actual physical order** of table rows. | Does **not** change the physical order of table rows. |
-| 2 | **Count per Table** | **Only 1** per table. | **Multiple** allowed per table. |
-| 3 | **Leaf Nodes Store** | **Actual table data rows**. | **Index key + pointer** to the actual row. |
-| 4 | **Search Speed** | **Faster** (especially for range queries `BETWEEN`, `<`, `>`). | Slightly slower (needs an extra lookup to fetch the row). |
-| 5 | **Extra Disk Space** | Needs very **little extra space**. | Needs **separate storage space** for the index. |
-| 6 | **Real-World Example** | Alphabetical word order in a **dictionary**. | **Topic index** at the back of a textbook. |
+| Clustered Index | Non-Clustered Index |
+| :--- | :--- |
+| **1. Physical Order:** **Sorts the actual physical order** of table rows. | **1. Physical Order:** Does **not** change the physical order of table rows. |
+| **2. Count per Table:** **Only 1** per table. | **2. Count per Table:** **Multiple** allowed per table. |
+| **3. Leaf Nodes Store:** **Actual table data rows**. | **3. Leaf Nodes Store:** **Index key + pointer** to the actual row. |
+| **4. Search Speed:** **Faster** (especially for range queries `BETWEEN`, `<`, `>`). | **4. Search Speed:** Slightly slower (needs an extra lookup to fetch the row). |
+| **5. Extra Disk Space:** Needs very **little extra space**. | **5. Extra Disk Space:** Needs **separate storage space** for the index. |
+| **6. Real-World Example:** Alphabetical word order in a **dictionary**. | **6. Real-World Example:** **Topic index** at the back of a textbook. |
 
 ---
 
@@ -185,15 +199,15 @@
 
 ## Q15. Differentiate between partitioning and sharding.
 
-| # | Basis | Partitioning | Sharding |
-| :---: | :--- | :--- | :--- |
-| 1 | **Location** | Splits a table inside a **single database server**. | Splits data across **multiple separate servers**. |
-| 2 | **Scaling Type** | Improves **single-node performance & management**. | Provides true **horizontal scaling** (more CPU/RAM/disk). |
-| 3 | **Complexity** | **Simpler** to set up and maintain. | **More complex** (routing, rebalancing, cross-shard ops). |
-| 4 | **Query Routing** | Handled **automatically** by DBMS on one server. | Requires a **shard key** and routing logic. |
-| 5 | **Joins & Transactions** | Local joins & ACID transactions are **easy and fast**. | Cross-shard joins & distributed transactions are **hard and slow**. |
-| 6 | **Fault Tolerance** | If server crashes, **all partitions** go down. | If one shard crashes, **other shards keep working**. |
-| 7 | **Example** | Splitting `Orders` by year on one PostgreSQL server. | Indian users on Server 1, US users on Server 2. |
+| Partitioning | Sharding |
+| :--- | :--- |
+| **1. Location:** Splits a table inside a **single database server**. | **1. Location:** Splits data across **multiple separate servers**. |
+| **2. Scaling Type:** Improves **single-node performance & management**. | **2. Scaling Type:** Provides true **horizontal scaling** (more CPU/RAM/disk). |
+| **3. Complexity:** **Simpler** to set up and maintain. | **3. Complexity:** **More complex** (routing, rebalancing, cross-shard ops). |
+| **4. Query Routing:** Handled **automatically** by DBMS on one server. | **4. Query Routing:** Requires a **shard key** and routing logic. |
+| **5. Joins & Transactions:** Local joins & ACID transactions are **easy and fast**. | **5. Joins & Transactions:** Cross-shard joins & distributed transactions are **hard and slow**. |
+| **6. Fault Tolerance:** If server crashes, **all partitions** go down. | **6. Fault Tolerance:** If one shard crashes, **other shards keep working**. |
+| **7. Example:** Splitting `Orders` by year on one PostgreSQL server. | **7. Example:** Indian users on Server 1, US users on Server 2. |
 
 ---
 
@@ -247,15 +261,15 @@
 
 ## Q20. Differentiate between JSON and JSONB in PostgreSQL.
 
-| # | Basis | JSON | JSONB |
-| :---: | :--- | :--- | :--- |
-| 1 | **Storage Format** | Stored as **exact plain text**. | Stored in **decomposed binary format**. |
-| 2 | **Insert Speed** | **Faster** to insert (no parsing conversion). | **Slightly slower** to insert (converts to binary). |
-| 3 | **Query Speed** | **Slower** (re-parses text on every query). | **Much faster** (already parsed). |
-| 4 | **GIN Indexing** | **Not directly supported**. | **Fully supported** (very fast key/value search). |
-| 5 | **Spaces & Key Order** | **Preserves** whitespace, key order, and duplicate keys. | **Removes** whitespace; ignores order; keeps **last duplicate key**. |
-| 6 | **Operators** | Basic JSON extraction operators only. | Supports extra operators like **`@>`** (contains) & **`?`** (key exists). |
-| 7 | **Recommendation** | Use only if exact raw text order must be kept. | **Recommended** for almost all real-world apps. |
+| JSON | JSONB |
+| :--- | :--- |
+| **1. Storage Format:** Stored as **exact plain text**. | **1. Storage Format:** Stored in **decomposed binary format**. |
+| **2. Insert Speed:** **Faster** to insert (no parsing conversion). | **2. Insert Speed:** **Slightly slower** to insert (converts to binary). |
+| **3. Query Speed:** **Slower** (re-parses text on every query). | **3. Query Speed:** **Much faster** (already parsed). |
+| **4. GIN Indexing:** **Not directly supported**. | **4. GIN Indexing:** **Fully supported** (very fast key/value search). |
+| **5. Spaces & Key Order:** **Preserves** whitespace, key order, and duplicate keys. | **5. Spaces & Key Order:** **Removes** whitespace; ignores order; keeps **last duplicate key**. |
+| **6. Operators:** Basic JSON extraction operators only. | **6. Operators:** Supports extra operators like **`@>`** (contains) & **`?`** (key exists). |
+| **7. Recommendation:** Use only if exact raw text order must be kept. | **7. Recommendation:** **Recommended** for almost all real-world apps. |
 
 ---
 
@@ -308,43 +322,43 @@
 
 ## Q25. Give two differences between monolithic and microservices architecture.
 
-| # | Basis | Monolithic Architecture | Microservices Architecture |
-| :---: | :--- | :--- | :--- |
-| 1 | **Structure** | Built as **one single combined unit/codebase**. | Split into **many small independent services**. |
-| 2 | **Deployment** | Tiny change needs **redeploying the whole app**. | **Only the changed service** is redeployed. |
-| 3 | **Scaling** | Scales the **entire application** together. | Scales **only busy services** independently. |
-| 4 | **Database** | Uses **one single shared database**. | Uses **separate DB per service** (*Database-per-Service*). |
-| 5 | **Fault Tolerance** | One major bug can crash the **entire app**. | Failure is **isolated** to one service. |
-| 6 | **Tech Stack** | Usually **one language/framework**. | **Different languages/DBs** allowed per service. |
-| 7 | **Best For** | Small apps, startups, simple MVPs. | Large teams & high-traffic apps (Amazon, Netflix). |
+| Monolithic Architecture | Microservices Architecture |
+| :--- | :--- |
+| **1. Structure:** Built as **one single combined unit/codebase**. | **1. Structure:** Split into **many small independent services**. |
+| **2. Deployment:** Tiny change needs **redeploying the whole app**. | **2. Deployment:** **Only the changed service** is redeployed. |
+| **3. Scaling:** Scales the **entire application** together. | **3. Scaling:** Scales **only busy services** independently. |
+| **4. Database:** Uses **one single shared database**. | **4. Database:** Uses **separate DB per service** (*Database-per-Service*). |
+| **5. Fault Tolerance:** One major bug can crash the **entire app**. | **5. Fault Tolerance:** Failure is **isolated** to one service. |
+| **6. Tech Stack:** Usually **one language/framework**. | **6. Tech Stack:** **Different languages/DBs** allowed per service. |
+| **7. Best For:** Small apps, startups, simple MVPs. | **7. Best For:** Large teams & high-traffic apps (Amazon, Netflix). |
 
 ---
 
 ## Q26. Differentiate between a super key and a candidate key.
 
-| # | Basis | Super Key | Candidate Key |
-| :---: | :--- | :--- | :--- |
-| 1 | **Definition** | Any set of attributes that **uniquely identifies** a row. | A **minimal super key** with no extra attributes. |
-| 2 | **Extra Attributes** | **May contain** unnecessary attributes. | Contains **no redundant** attributes. |
-| 3 | **Relationship** | Not every super key is a candidate key. | **Every candidate key is a super key**. |
-| 4 | **Removing an Attribute** | May **still** remain unique after removing extras. | **Breaks uniqueness** if any attribute is removed. |
-| 5 | **Count** | Usually **more** super keys than candidate keys. | **Fewer** candidate keys. |
-| 6 | **Purpose** | Broad set of unique identifiers. | Pool from which the **Primary Key** is chosen. |
-| 7 | **Example** (`Student(roll, email, name)`) | `{roll, name}`, `{roll, email}`, `{roll, email, name}`. | `{roll}` and `{email}` only. |
+| Super Key | Candidate Key |
+| :--- | :--- |
+| **1. Definition:** Any set of attributes that **uniquely identifies** a row. | **1. Definition:** A **minimal super key** with no extra attributes. |
+| **2. Extra Attributes:** **May contain** unnecessary attributes. | **2. Extra Attributes:** Contains **no redundant** attributes. |
+| **3. Relationship:** Not every super key is a candidate key. | **3. Relationship:** **Every candidate key is a super key**. |
+| **4. Removing an Attribute:** May **still** remain unique after removing extras. | **4. Removing an Attribute:** **Breaks uniqueness** if any attribute is removed. |
+| **5. Count:** Usually **more** super keys than candidate keys. | **5. Count:** **Fewer** candidate keys. |
+| **6. Purpose:** Broad set of unique identifiers. | **6. Purpose:** Pool from which the **Primary Key** is chosen. |
+| **7. Example (`Student(roll, email, name)`):** `{roll, name}`, `{roll, email}`, `{roll, email, name}`. | **7. Example (`Student(roll, email, name)`):** `{roll}` and `{email}` only. |
 
 ---
 
 ## Q27. Differentiate between a primary key and a foreign key.
 
-| # | Basis | Primary Key (PK) | Foreign Key (FK) |
-| :---: | :--- | :--- | :--- |
-| 1 | **Role** | Uniquely identifies rows in **its own table**. | Links to the **PK of another table**. |
-| 2 | **NULL Values** | **Cannot** contain `NULL`. | **Can** contain `NULL` (unless `NOT NULL` set). |
-| 3 | **Duplicates** | Must be **strictly unique** (no duplicates). | **Duplicates allowed**. |
-| 4 | **Count per Table** | **Only 1** per table. | **Multiple** allowed per table. |
-| 5 | **Integrity Type** | Ensures **entity integrity**. | Ensures **referential integrity**. |
-| 6 | **Auto-Index** | Automatically creates a **unique index**. | Usually **not** auto-indexed by default. |
-| 7 | **Example** | `dept_id` in `Department` table. | `dept_id` in `Employee` table. |
+| Primary Key (PK) | Foreign Key (FK) |
+| :--- | :--- |
+| **1. Role:** Uniquely identifies rows in **its own table**. | **1. Role:** Links to the **PK of another table**. |
+| **2. NULL Values:** **Cannot** contain `NULL`. | **2. NULL Values:** **Can** contain `NULL` (unless `NOT NULL` set). |
+| **3. Duplicates:** Must be **strictly unique** (no duplicates). | **3. Duplicates:** **Duplicates allowed**. |
+| **4. Count per Table:** **Only 1** per table. | **4. Count per Table:** **Multiple** allowed per table. |
+| **5. Integrity Type:** Ensures **entity integrity**. | **5. Integrity Type:** Ensures **referential integrity**. |
+| **6. Auto-Index:** Automatically creates a **unique index**. | **6. Auto-Index:** Usually **not** auto-indexed by default. |
+| **7. Example:** `dept_id` in `Department` table. | **7. Example:** `dept_id` in `Employee` table. |
 
 ---
 
@@ -388,14 +402,14 @@
 
 > **BCNF Condition:** A relation is in **BCNF** if for every non-trivial functional dependency **`X → Y`**, **`X` MUST be a super key**.
 
-| # | Basis | 3NF | BCNF |
-| :---: | :--- | :--- | :--- |
-| 1 | **Condition (`X → Y`)** | `X` is a super key **OR** `Y` is a **prime attribute**. | **`X` MUST be a super key** (no exception). |
-| 2 | **Strictness** | Less strict than BCNF. | **Stricter** than 3NF (every BCNF is 3NF). |
-| 3 | **Prime Attribute Rule** | Allows non-super-key LHS if RHS is **prime**. | **Does not allow** non-super-key LHS at all. |
-| 4 | **Dependency Preservation** | **Always** dependency-preserving. | **May lose** some functional dependencies. |
-| 5 | **Lossless Join** | **Always** lossless. | **Always** lossless. |
-| 6 | **Redundancy** | May still keep small FD-based redundancy. | Removes **all** FD-based redundancy. |
+| 3NF | BCNF |
+| :--- | :--- |
+| **1. Condition (`X → Y`):** `X` is a super key **OR** `Y` is a **prime attribute**. | **1. Condition (`X → Y`):** **`X` MUST be a super key** (no exception). |
+| **2. Strictness:** Less strict than BCNF. | **2. Strictness:** **Stricter** than 3NF (every BCNF is 3NF). |
+| **3. Prime Attribute Rule:** Allows non-super-key LHS if RHS is **prime**. | **3. Prime Attribute Rule:** **Does not allow** non-super-key LHS at all. |
+| **4. Dependency Preservation:** **Always** dependency-preserving. | **4. Dependency Preservation:** **May lose** some functional dependencies. |
+| **5. Lossless Join:** **Always** lossless. | **5. Lossless Join:** **Always** lossless. |
+| **6. Redundancy:** May still keep small FD-based redundancy. | **6. Redundancy:** Removes **all** FD-based redundancy. |
 
 ---
 
@@ -465,15 +479,15 @@
 
 ## Q37. Differentiate between the IN and EXISTS operators.
 
-| # | Basis | IN | EXISTS |
-| :---: | :--- | :--- | :--- |
-| 1 | **What It Checks** | Compares column against a **list or subquery values**. | Checks if subquery returns **at least one row** (`TRUE`/`FALSE`). |
-| 2 | **Stop Behavior** | Usually scans the **full list/subquery**. | **Stops early** on the first matching row. |
-| 3 | **Subquery Type** | Mostly used with **non-correlated** subqueries. | Mostly used with **correlated** subqueries. |
-| 4 | **NULL Handling** | **`NOT IN`** breaks if subquery has **any `NULL`**. | **`NOT EXISTS`** handles `NULL`s **safely**. |
-| 5 | **Performance** | Faster when **subquery result is small**. | Faster when **subquery table is large** & indexed. |
-| 6 | **SELECT Column** | Needs a **specific column** (`SELECT dept_id`). | Ignores column (`SELECT 1` is enough). |
-| 7 | **Example** | `WHERE dept_id IN (SELECT dept_id FROM Dept)` | `WHERE EXISTS (SELECT 1 FROM Emp e WHERE e.dept_id = d.dept_id)` |
+| IN | EXISTS |
+| :--- | :--- |
+| **1. What It Checks:** Compares column against a **list or subquery values**. | **1. What It Checks:** Checks if subquery returns **at least one row** (`TRUE`/`FALSE`). |
+| **2. Stop Behavior:** Usually scans the **full list/subquery**. | **2. Stop Behavior:** **Stops early** on the first matching row. |
+| **3. Subquery Type:** Mostly used with **non-correlated** subqueries. | **3. Subquery Type:** Mostly used with **correlated** subqueries. |
+| **4. NULL Handling:** **`NOT IN`** breaks if subquery has **any `NULL`**. | **4. NULL Handling:** **`NOT EXISTS`** handles `NULL`s **safely**. |
+| **5. Performance:** Faster when **subquery result is small**. | **5. Performance:** Faster when **subquery table is large** & indexed. |
+| **6. SELECT Column:** Needs a **specific column** (`SELECT dept_id`). | **6. SELECT Column:** Ignores column (`SELECT 1` is enough). |
+| **7. Example:** `WHERE dept_id IN (SELECT dept_id FROM Dept)` | **7. Example:** `WHERE EXISTS (SELECT 1 FROM Emp e WHERE e.dept_id = d.dept_id)` |
 
 ---
 
@@ -502,11 +516,11 @@
 
 ## Q40. Differentiate between a shared lock and an exclusive lock.
 
-| # | Basis | Shared Lock (S-Lock) | Exclusive Lock (X-Lock) |
-| :---: | :--- | :--- | :--- |
-| 1 | **Purpose** | Used for **reading** data. | Used for **writing/modifying** data. |
-| 2 | **Multiple Users** | **Multiple transactions** can hold it together. | **Only 1 transaction** can hold it at a time. |
-| 3 | **Compatibility** | **`S + S`** is allowed; `S + X` is blocked. | Blocks **both `S` and `X`** locks from others. |
-| 4 | **Access Allowed** | **Read only** (cannot modify). | **Both Read and Write**. |
-| 5 | **SQL Example** | `SELECT ... FOR SHARE;` | `UPDATE`, `DELETE`, `SELECT ... FOR UPDATE;` |
-| 6 | **Main Goal** | Safe **parallel reading**. | Prevents **dirty reads & lost updates**. |
+| Shared Lock (S-Lock) | Exclusive Lock (X-Lock) |
+| :--- | :--- |
+| **1. Purpose:** Used for **reading** data. | **1. Purpose:** Used for **writing/modifying** data. |
+| **2. Multiple Users:** **Multiple transactions** can hold it together. | **2. Multiple Users:** **Only 1 transaction** can hold it at a time. |
+| **3. Compatibility:** **`S + S`** is allowed; `S + X` is blocked. | **3. Compatibility:** Blocks **both `S` and `X`** locks from others. |
+| **4. Access Allowed:** **Read only** (cannot modify). | **4. Access Allowed:** **Both Read and Write**. |
+| **5. SQL Example:** `SELECT ... FOR SHARE;` | **5. SQL Example:** `UPDATE`, `DELETE`, `SELECT ... FOR UPDATE;` |
+| **6. Main Goal:** Safe **parallel reading**. | **6. Main Goal:** Prevents **dirty reads & lost updates**. |
