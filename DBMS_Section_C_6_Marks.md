@@ -22,42 +22,36 @@
 13. **ER Diagram — Hospital Management System:**
 
 ```mermaid
-erDiagram
-    PATIENT ||--o{ APPOINTMENT : "books"
-    DOCTOR ||--o{ APPOINTMENT : "attends"
-    PATIENT }o--o| ROOM : "admitted_to"
-    PATIENT ||--|{ BILL : "pays"
-    DOCTOR }o--o{ PATIENT : "treats"
-
-    PATIENT {
-        int patient_id PK
-        string name
-        date dob
-        string phone
-    }
-    DOCTOR {
-        int doctor_id PK
-        string name
-        string specialization
-        string phone
-    }
-    APPOINTMENT {
-        int appt_id PK
-        date appt_date
-        string time_slot
-    }
-    ROOM {
-        int room_no PK
-        string room_type
-        decimal charge_per_day
-    }
-    BILL {
-        int bill_id PK
-        decimal total_amount
-        date bill_date
-        string status
-    }
+flowchart LR
+    P["PATIENT"]
+    D["DOCTOR"]
+    A["APPOINTMENT"]
+    R["ROOM"]
+    B["BILL"]
+    R1{"books"}
+    R2{"attends"}
+    R3{"admitted_to"}
+    R4{"pays"}
+    R5{"treats"}
+    P ---|"1"| R1
+    R1 ---|"N"| A
+    D ---|"1"| R2
+    R2 ---|"N"| A
+    P ---|"N"| R3
+    R3 ---|"1"| R
+    P ---|"1"| R4
+    R4 ---|"N"| B
+    D ---|"M"| R5
+    R5 ---|"N"| P
 ```
+
+| Entity | Attributes *(**Bold** = Primary Key)* |
+| :--- | :--- |
+| **PATIENT** | **`patient_id`**, `name`, `dob`, `age` *(derived)*, `phone` *(multivalued)* |
+| **DOCTOR** | **`doctor_id`**, `name`, `specialization`, `phone` |
+| **APPOINTMENT** | **`appt_id`**, `appt_date`, `time_slot` |
+| **ROOM** | **`room_no`**, `room_type`, `charge_per_day` |
+| **BILL** | **`bill_id`**, `total_amount`, `bill_date`, `status` |
 
 > **Tip for drawing on paper:** Draw `PATIENT`, `DOCTOR`, `ROOM`, `APPOINTMENT`, `BILL` as **rectangles**; `books`, `attends`, `admitted_to`, `pays`, `treats` as **diamonds**; attributes as **ovals** (underline PKs, dashed oval for derived `age`, double oval for multiple `phone` numbers).
 
@@ -443,37 +437,34 @@ stateDiagram-v2
 6. **ER Diagram — Library Management System:**
 
 ```mermaid
-erDiagram
-    PUBLISHER ||--o{ BOOK : "publishes (1:N)"
-    AUTHOR }o--o{ BOOK : "writes (M:N)"
-    BOOK ||--|{ BOOK_COPY : "has_copy (identifying)"
-    MEMBER }o--o{ BOOK_COPY : "borrows (M:N)"
-
-    PUBLISHER {
-        int pub_id PK
-        string pub_name
-        string address
-    }
-    AUTHOR {
-        int author_id PK
-        string author_name
-    }
-    BOOK {
-        string isbn PK
-        string title
-        int pub_year
-    }
-    BOOK_COPY {
-        int copy_no "Partial Key"
-        string shelf_loc
-        string status
-    }
-    MEMBER {
-        int member_id PK
-        string name
-        string phone
-    }
+flowchart LR
+    PUB["PUBLISHER"]
+    BK["BOOK"]
+    AU["AUTHOR"]
+    BC["BOOK_COPY (Weak Entity)"]
+    MB["MEMBER"]
+    R1{"publishes"}
+    R2{"writes"}
+    R3{"has_copy (Identifying)"}
+    R4{"borrows"}
+    PUB ---|"1"| R1
+    R1 ---|"N"| BK
+    AU ---|"M"| R2
+    R2 ---|"N"| BK
+    BK ---|"1"| R3
+    R3 ---|"N (Total)"| BC
+    MB ---|"M"| R4
+    R4 ---|"N"| BC
 ```
+
+| Entity | Attributes *(**Bold** = Primary Key, *Italic* = Partial Key)* |
+| :--- | :--- |
+| **PUBLISHER** | **`pub_id`**, `pub_name`, `address` |
+| **AUTHOR** | **`author_id`**, `author_name` |
+| **BOOK** | **`isbn`**, `title`, `pub_year` |
+| **BOOK_COPY** *(Weak)* | *`copy_no`*, `shelf_loc`, `status` |
+| **MEMBER** | **`member_id`**, `name`, `phone` |
+| **borrows** *(Relationship)* | `issue_date`, `due_date`, `return_date` |
 
 > **Exam Paper Tip:** Draw `BOOK_COPY` with a **double rectangle**, `has_copy` with a **double diamond**, underline `copy_no` with a **dashed line** (partial key), and draw a **double line** between `has_copy` and `BOOK_COPY` (total participation).
 
@@ -573,12 +564,12 @@ erDiagram
 
 ```mermaid
 flowchart TD
-    A["SQL Query"] --> B["1. Parser & Translator<br/>(Syntax check + Catalog check)"]
+    A["SQL Query"] --> B["1. Parser and Translator (Syntax and Catalog Check)"]
     B --> C["Relational Algebra Expression"]
-    C --> D["2. Query Optimizer<br/>(Cost estimation using Statistics)"]
+    C --> D["2. Query Optimizer (Cost Estimation using Statistics)"]
     D --> E["Best Execution Plan"]
-    E --> F["3. Execution (Evaluation) Engine"]
-    F --> G[("Database Files & Indexes")]
+    E --> F["3. Execution Engine"]
+    F --> G[("Database Files and Indexes")]
     F --> H["Query Output / Result"]
 ```
 
