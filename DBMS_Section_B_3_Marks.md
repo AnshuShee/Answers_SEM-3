@@ -1,18 +1,18 @@
 # DBMS Theory Question Bank — Section B: 3-Mark Questions (40)
 
-> **Exam Tip:** Every answer below has **6–8 clear, easy-to-remember points** with **bold keywords**. All **difference questions** are formatted in **side-by-side tables with a dividing line** — copy the same 2-column format with a center line in your exam!
+> **Quick Exam Tip:** Short, simple, one-line points for fast revision. **Bold words** = main keywords for full marks! All differences are in **strictly 2-column tables**.
 
 ---
 
 ## Q1. Define entity, attribute and relationship in the ER model.
 
-1. **Entity:** A real-world object or thing that can be easily identified and stored in a database (e.g., `Student`, `Employee`, `Car`).
-2. **Entity Representation:** Shown as a **rectangle** in an ER diagram.
-3. **Attribute:** A property or characteristic that describes an entity (e.g., `Student` has `roll_no`, `name`, `age`).
-4. **Attribute Representation:** Shown as an **oval (ellipse)** connected to its entity; the primary key attribute is **underlined**.
-5. **Relationship:** A logical connection or association between two or more entities (e.g., `Student` *enrolls in* `Course`).
-6. **Relationship Representation:** Shown as a **diamond** connected by lines to the participating entities.
-7. **Simple Example:** In a college database, `Student` and `Course` are entities, `name` and `course_id` are attributes, and `Enrolls` is the relationship.
+1. **Entity:** A real-world object stored in a database (e.g., `Student`, `Teacher`).
+2. **Entity Symbol:** Drawn as a **rectangle**.
+3. **Attribute:** A property of an entity (e.g., `roll_no`, `name`, `age`).
+4. **Attribute Symbol:** Drawn as an **oval**; primary key is **underlined**.
+5. **Relationship:** A link between two or more entities (e.g., `Student` *enrolls* `Course`).
+6. **Relationship Symbol:** Drawn as a **diamond**.
+7. **Example:** `Student` (entity) + `name` (attribute) + `Enrolls` (relationship) + `Course` (entity).
 
 ---
 
@@ -20,13 +20,13 @@
 
 | Strong Entity | Weak Entity |
 | :--- | :--- |
-| **1. Primary Key:** Has its **own** primary key. | **1. Primary Key:** Does **not** have a complete primary key of its own. |
-| **2. Dependency:** Exists **independently**. | **2. Dependency:** **Depends on a strong (owner) entity** to exist. |
-| **3. ER Notation:** Drawn with a **single rectangle**. | **3. ER Notation:** Drawn with a **double rectangle**. |
-| **4. Relationship Symbol:** Connected using a **single diamond**. | **4. Relationship Symbol:** Connected using a **double diamond** (identifying relationship). |
-| **5. Key Attribute:** Uses a **primary key** (solid underline). | **5. Key Attribute:** Uses a **partial key / discriminator** (dashed underline). |
-| **6. Participation:** May have partial or total participation. | **6. Participation:** Always has **total participation** (double line). |
-| **7. Example:** `Employee` entity. | **7. Example:** `Dependent` (family member) entity belonging to an `Employee`. |
+| **1. Primary Key:** Has its **own** primary key. | **1. Primary Key:** Has **no** full primary key of its own. |
+| **2. Existence:** Exists **alone** (independent). | **2. Existence:** **Depends** on a strong entity. |
+| **3. Box Symbol:** **Single** rectangle. | **3. Box Symbol:** **Double** rectangle. |
+| **4. Relationship Symbol:** **Single** diamond. | **4. Relationship Symbol:** **Double** diamond. |
+| **5. Key Line:** **Solid** underline. | **5. Key Line:** **Dashed** underline (partial key). |
+| **6. Participation:** Can be partial or total. | **6. Participation:** Always **total** (double line). |
+| **7. Example:** `Employee`. | **7. Example:** `Dependent` (family member). |
 
 ---
 
@@ -36,25 +36,25 @@
 
 | DELETE | TRUNCATE |
 | :--- | :--- |
-| **1. Command Type:** **DML** (Data Manipulation). | **1. Command Type:** **DDL** (Data Definition). |
-| **2. What It Removes:** **Selected rows** (or all rows). | **2. What It Removes:** **All rows** from the table. |
-| **3. WHERE Clause:** **Supported** (filters rows). | **3. WHERE Clause:** **Not supported**. |
-| **4. Rollback:** Can be **rolled back** inside a transaction. | **4. Rollback:** Usually auto-committed (rollback supported in PostgreSQL). |
-| **5. Speed:** **Slowest** (row-by-row logging). | **5. Speed:** **Very fast** (deallocates pages). |
-| **6. Triggers:** **Fires** delete triggers. | **6. Triggers:** Does **not** fire row delete triggers. |
-| **7. Table Structure:** **Remains intact**. | **7. Table Structure:** **Remains intact** (empty table). |
+| **1. Type:** **DML** command. | **1. Type:** **DDL** command. |
+| **2. Removes:** **Selected** or all rows. | **2. Removes:** **All** rows only. |
+| **3. WHERE:** **Allowed**. | **3. WHERE:** **Not allowed**. |
+| **4. Rollback:** **Yes** (easy undo). | **4. Rollback:** Mostly **No** (auto-commit). |
+| **5. Speed:** **Slow** (row by row). | **5. Speed:** **Fast**. |
+| **6. Triggers:** **Fires** delete triggers. | **6. Triggers:** **Does not** fire triggers. |
+| **7. Table Left?:** **Yes**, structure stays. | **7. Table Left?:** **Yes**, empty structure stays. |
 
 **TRUNCATE vs DROP**
 
 | TRUNCATE | DROP |
 | :--- | :--- |
-| **1. Command Type:** **DDL** (Data Definition). | **1. Command Type:** **DDL** (Data Definition). |
-| **2. What It Removes:** **All rows** from the table. | **2. What It Removes:** **Both data and table structure**. |
-| **3. WHERE Clause:** **Not supported**. | **3. WHERE Clause:** **Not supported**. |
-| **4. Rollback:** Usually auto-committed (rollback supported in PostgreSQL). | **4. Rollback:** Usually auto-committed (rollback supported in PostgreSQL). |
-| **5. Speed:** **Very fast** (deallocates pages). | **5. Speed:** **Very fast** (removes metadata). |
-| **6. Triggers:** Does **not** fire row delete triggers. | **6. Triggers:** Does **not** fire row delete triggers. |
-| **7. Table Structure:** **Remains intact** (empty table). | **7. Table Structure:** **Completely deleted** from DB. |
+| **1. Type:** **DDL** command. | **1. Type:** **DDL** command. |
+| **2. Removes:** **Only data** (all rows). | **2. Removes:** **Data + whole table**. |
+| **3. WHERE:** **Not allowed**. | **3. WHERE:** **Not allowed**. |
+| **4. Rollback:** Mostly **No** (auto-commit). | **4. Rollback:** Mostly **No** (auto-commit). |
+| **5. Speed:** **Fast**. | **5. Speed:** **Very fast**. |
+| **6. Triggers:** **Does not** fire. | **6. Triggers:** **Does not** fire. |
+| **7. Table Left?:** **Yes** (empty table exists). | **7. Table Left?:** **No** (table is gone). |
 
 ---
 
@@ -62,138 +62,137 @@
 
 | WHERE | HAVING |
 | :--- | :--- |
-| **1. Purpose:** Filters **individual rows**. | **1. Purpose:** Filters **groups of rows**. |
-| **2. When Applied:** Applied **before** `GROUP BY`. | **2. When Applied:** Applied **after** `GROUP BY`. |
-| **3. Aggregate Functions:** **Cannot** use `SUM`, `AVG`, `COUNT`, etc. | **3. Aggregate Functions:** **Can** use aggregate functions. |
-| **4. Dependency on GROUP BY:** Works **without** `GROUP BY`. | **4. Dependency on GROUP BY:** Normally used **with** `GROUP BY`. |
-| **5. SQL Statements:** Used with `SELECT`, `UPDATE`, `DELETE`. | **5. SQL Statements:** Used **only** with `SELECT`. |
-| **6. Performance:** Reduces rows early (**faster**). | **6. Performance:** Filters after grouping (slightly later). |
+| **1. Filters:** Individual **rows**. | **1. Filters:** **Groups** of rows. |
+| **2. Order:** Runs **before** `GROUP BY`. | **2. Order:** Runs **after** `GROUP BY`. |
+| **3. Aggregates:** **No** (`SUM`, `AVG`, `COUNT`). | **3. Aggregates:** **Yes**, allowed. |
+| **4. Needs GROUP BY?:** **No**. | **4. Needs GROUP BY?:** Usually **Yes**. |
+| **5. Used With:** `SELECT`, `UPDATE`, `DELETE`. | **5. Used With:** Only `SELECT`. |
+| **6. Speed:** **Faster** (filters early). | **6. Speed:** Filters later. |
 | **7. Example:** `WHERE salary > 20000` | **7. Example:** `HAVING COUNT(*) > 5` |
 
 ---
 
 ## Q5. Differentiate between INNER JOIN and LEFT JOIN.
 
-| INNER JOIN | LEFT JOIN (LEFT OUTER JOIN) |
+| INNER JOIN | LEFT JOIN |
 | :--- | :--- |
-| **1. Result Rows:** Returns **only matching rows** from both tables. | **1. Result Rows:** Returns **all rows from left table** + matching right rows. |
-| **2. Unmatched Rows:** **Drops** unmatched rows from both tables. | **2. Unmatched Rows:** **Keeps** unmatched rows from the left table. |
-| **3. NULL Values:** Does **not** insert `NULL` for non-matches. | **3. NULL Values:** Fills **right-table columns with `NULL`** when unmatched. |
-| **4. Row Count:** Returns **fewer or equal** rows than LEFT JOIN. | **4. Row Count:** Returns **greater or equal** rows than INNER JOIN. |
-| **5. Best Use Case:** Getting only valid matched pairs (e.g., employees with depts). | **5. Best Use Case:** Finding **missing matches** (e.g., depts with `WHERE e.emp_id IS NULL`). |
-| **6. Symmetry:** Order of tables does **not** change the result. | **6. Symmetry:** Order of tables **matters** (left vs right). |
-| **7. Example:** `FROM Emp e INNER JOIN Dept d ON e.dept_id = d.dept_id` | **7. Example:** `FROM Dept d LEFT JOIN Emp e ON d.dept_id = e.dept_id` |
+| **1. Returns:** **Only matching** rows. | **1. Returns:** **All left** rows + matching right rows. |
+| **2. Unmatched Rows:** **Dropped**. | **2. Unmatched Rows:** Left rows **kept**. |
+| **3. NULL Values:** No extra `NULL`s. | **3. NULL Values:** Right side gets **`NULL`**. |
+| **4. Row Count:** **Less** or equal. | **4. Row Count:** **More** or equal. |
+| **5. Use Case:** Only valid pairs. | **5. Use Case:** Find **missing** matches (`IS NULL`). |
+| **6. Table Order:** Order does **not** matter. | **6. Table Order:** Order **matters**. |
+| **7. Example:** `Emp INNER JOIN Dept` | **7. Example:** `Dept LEFT JOIN Emp` |
 
 ---
 
 ## Q6. What is normalization? Why is it needed?
 
-1. **Definition:** **Normalization** is the step-by-step process of organizing tables and columns in a database to reduce **data redundancy** and improve **data integrity**.
-2. **How It Works:** It splits large, messy tables into smaller, well-structured tables using **primary keys** and **foreign keys** (based on normal forms like 1NF, 2NF, 3NF, BCNF).
-3. **Removes Redundancy:** Avoids storing the same data repeatedly in multiple rows, which saves **storage space**.
-4. **Prevents Insertion Anomaly:** Lets us insert new data independently (e.g., adding a new department even before hiring any employee).
-5. **Prevents Deletion Anomaly:** Deleting one record does not accidentally erase other useful data.
-6. **Prevents Update Anomaly:** Updating a value (like a city or department name) happens in **one place**, preventing mismatched/inconsistent data.
-7. **Easier Maintenance:** Clean, modular tables are easier to understand, query, and maintain.
+1. **Definition:** Organizing data into clean tables to **reduce duplicate data**.
+2. **Method:** Splits big tables into smaller tables using **keys** (`1NF, 2NF, 3NF, BCNF`).
+3. **Saves Space:** Removes repeated values (**low redundancy**).
+4. **No Insert Problem:** Add new data anytime (e.g., new dept with no staff).
+5. **No Delete Problem:** Deleting one row does **not** lose other info.
+6. **No Update Problem:** Change a value in **one place** only (**consistency**).
+7. **Easy to Manage:** Clean tables are easier to query and maintain.
 
 ---
 
 ## Q7. Define 2NF and 3NF.
 
-1. **Second Normal Form (2NF):** A table is in **2NF** if it is already in **1NF** and has **no partial dependency**.
-2. **Meaning of Partial Dependency:** No non-prime attribute should depend on only **a part of a composite candidate key**.
-3. **2NF Example:** If `(student_id, course_id)` is the primary key, `student_name` depends only on `student_id`, so move `(student_id, student_name)` to a separate `Student` table.
-4. **Quick Rule for 2NF:** Any table in 1NF with a **single-attribute primary key** is automatically in 2NF.
-5. **Third Normal Form (3NF):** A table is in **3NF** if it is already in **2NF** and has **no transitive dependency**.
-6. **Meaning of Transitive Dependency:** No non-prime attribute should depend on another **non-prime attribute** (`PK → X → Y` is not allowed).
-7. **3NF Example:** In `Employee(emp_id, dept_id, dept_name)`, `emp_id → dept_id → dept_name` is transitive; move `(dept_id, dept_name)` into a separate `Department` table.
+1. **Memory Trick:** **`2NF` = No Partial**, **`3NF` = No Transitive**.
+2. **2NF Rule:** Must be in **1NF** + **no partial dependency**.
+3. **Partial Means:** Non-key column depends on **only part** of a composite key.
+4. **2NF Shortcut:** Single-column PK in 1NF = **automatically 2NF**.
+5. **3NF Rule:** Must be in **2NF** + **no transitive dependency**.
+6. **Transitive Means:** Non-key column depends on **another non-key column** (`PK → X → Y`).
+7. **3NF Example:** `emp_id → dept_id → dept_name` → move `(dept_id, dept_name)` to a new table.
 
 ---
 
 ## Q8. What is a functional dependency? Give an example.
 
-1. **Definition:** A **functional dependency (FD)** is a rule or relationship between two sets of attributes in a table where one attribute **uniquely determines** another.
-2. **Notation:** Written as **`X → Y`**, read as "`X` functionally determines `Y`" (here `X` is the **determinant** and `Y` is the **dependent**).
-3. **Exact Meaning:** If two rows have the **same value of `X`**, they must have the **same value of `Y`**.
-4. **Key Role:** Functional dependencies are used to find **candidate keys** and check **normal forms** (2NF, 3NF, BCNF).
-5. **Simple Example:** In `Student(roll_no, name, age)`, **`roll_no → name`** and **`roll_no → age`** because each roll number belongs to only one student.
-6. **Reverse May Be False:** `name → roll_no` is **not** always true, because two different students can share the same name.
-7. **Types:** Common types include **trivial**, **non-trivial**, **partial**, and **transitive** dependencies.
+1. **Definition:** A rule where one column **uniquely decides** another column.
+2. **Symbol:** **`X → Y`** (read: `X` determines `Y`).
+3. **Names:** `X` = **determinant**, `Y` = **dependent**.
+4. **Rule:** Same `X` value = **must have same `Y`** value.
+5. **Use:** Helps find **candidate keys** and check **normal forms**.
+6. **Example:** `roll_no → name` (one roll no = one student name).
+7. **Reverse Note:** `name → roll_no` is **false** (two students can have same name).
 
 ---
 
 ## Q9. Define the ACID properties.
 
-1. **Purpose:** **ACID** is a set of four properties that guarantee database **transactions** are reliable and keep data correct even during crashes or parallel access.
-2. **A — Atomicity ("All or Nothing"):** Either **all steps** of a transaction succeed together, or **none** of them take effect (if one fails, everything rolls back).
-3. **C — Consistency:** A transaction always moves the database from one **valid state** to another valid state, obeying all rules and constraints.
-4. **I — Isolation:** Transactions running at the same time do **not interfere** with each other; each behaves as if running alone.
-5. **D — Durability:** Once a transaction is **committed**, its changes are **permanently saved** even if power fails or the system crashes.
-6. **Example:** In a bank transfer of ₹500 from A to B, both debit and credit must happen together (Atomicity), total money stays the same (Consistency), other transfers cannot see half-done data (Isolation), and the updated balance survives a crash (Durability).
+1. **Purpose:** Four rules that keep database **transactions safe and reliable**.
+2. **A — Atomicity:** **All or nothing** (all steps succeed, or all undo).
+3. **C — Consistency:** Database stays **valid** before and after the transaction.
+4. **I — Isolation:** Parallel transactions do **not disturb** each other.
+5. **D — Durability:** Once **committed**, data stays saved even after a **crash**.
+6. **Example:** Bank transfer — debit & credit happen together (**A**), total money same (**C**), hidden until done (**I**), saved forever (**D**).
 
 ---
 
 ## Q10. What is an index? Differentiate between clustered and non-clustered indexes.
 
-> **Index:** A special data structure (usually a **B-tree**) that speeds up `SELECT` searches, just like an index at the back of a book helps locate topics quickly.
+> **Index:** A shortcut structure (like a book's index) that makes `SELECT` searches **very fast**.
 
 | Clustered Index | Non-Clustered Index |
 | :--- | :--- |
-| **1. Physical Order:** **Sorts the actual physical order** of table rows. | **1. Physical Order:** Does **not** change the physical order of table rows. |
-| **2. Count per Table:** **Only 1** per table. | **2. Count per Table:** **Multiple** allowed per table. |
-| **3. Leaf Nodes Store:** **Actual table data rows**. | **3. Leaf Nodes Store:** **Index key + pointer** to the actual row. |
-| **4. Search Speed:** **Faster** (especially for range queries `BETWEEN`, `<`, `>`). | **4. Search Speed:** Slightly slower (needs an extra lookup to fetch the row). |
-| **5. Extra Disk Space:** Needs very **little extra space**. | **5. Extra Disk Space:** Needs **separate storage space** for the index. |
-| **6. Real-World Example:** Alphabetical word order in a **dictionary**. | **6. Real-World Example:** **Topic index** at the back of a textbook. |
+| **1. Row Order:** **Sorts** actual table rows. | **1. Row Order:** Does **not** sort table rows. |
+| **2. Count:** **Only 1** per table. | **2. Count:** **Many** per table. |
+| **3. Leaf Nodes:** Store **actual rows**. | **3. Leaf Nodes:** Store **key + pointer**. |
+| **4. Speed:** **Faster** for ranges. | **4. Speed:** Slightly slower (extra lookup). |
+| **5. Space:** Very **less** extra space. | **5. Space:** Needs **extra** disk space. |
+| **6. Example:** Word order in a **dictionary**. | **6. Example:** **Index page** at back of a book. |
 
 ---
 
 ## Q11. State two disadvantages of creating too many indexes.
 
-1. **Slower Write Operations:** Every `INSERT`, `UPDATE`, and `DELETE` becomes **slower**, because the database must update the table **and every index** on it.
-2. **Extra Disk Storage:** Each index stores a separate copy of indexed column values and pointers, consuming significant **disk space**.
-3. **Higher Maintenance Overhead:** Indexes need periodic rebuilding, vacuuming, and **memory (RAM/cache)** to stay fast.
-4. **Slower Query Planning:** With too many indexes, the **query optimizer** spends extra time checking which index to use.
-5. **Diminishing Returns:** Indexes on small tables or columns with very few unique values (e.g., `gender`) give almost **no speedup**.
-6. **Exam Takeaway:** Create indexes only on columns frequently used in `WHERE`, `JOIN`, `ORDER BY`, or `GROUP BY` clauses.
+1. **Slow Writes:** `INSERT`, `UPDATE`, `DELETE` become **slower** (every index must update).
+2. **More Disk Space:** Indexes take **extra storage** on disk.
+3. **Uses More RAM:** Extra indexes eat up **cache memory**.
+4. **More Maintenance:** Needs extra cleaning/rebuilding work.
+5. **Slow Planning:** Optimizer wastes time choosing between many indexes.
+6. **Rule:** Index only columns used often in `WHERE`, `JOIN`, or `ORDER BY`.
 
 ---
 
 ## Q12. Explain COMMIT, ROLLBACK and SAVEPOINT.
 
-1. **Category:** `COMMIT`, `ROLLBACK`, and `SAVEPOINT` are **TCL** (Transaction Control Language) commands used to manage transactions.
-2. **COMMIT:** **Permanently saves** all changes made during the current transaction into the database.
-3. **Effect of COMMIT:** Once committed, changes become visible to other users and **cannot be undone** with `ROLLBACK`.
-4. **ROLLBACK:** **Undoes** all uncommitted changes made since the start of the transaction (or since a savepoint) and restores the previous safe state.
-5. **When ROLLBACK is Used:** Used when an **error occurs**, a rule fails, or a user cancels the operation.
-6. **SAVEPOINT:** Creates a named **checkpoint/bookmark** inside a transaction so you can roll back **only part** of the transaction without losing earlier work.
-7. **Example:**
-   `BEGIN; INSERT ...; SAVEPOINT sp1; DELETE ...; ROLLBACK TO sp1; COMMIT;`
+1. **Type:** All three are **TCL** (Transaction Control) commands.
+2. **COMMIT:** **Permanently saves** all changes in the database.
+3. **After COMMIT:** Changes **cannot** be undone with `ROLLBACK`.
+4. **ROLLBACK:** **Undoes** all unsaved changes and restores old state.
+5. **When Used:** Used on **error**, crash, or cancel.
+6. **SAVEPOINT:** Sets a **bookmark/checkpoint** to undo only **part** of a transaction.
+7. **Example:** `BEGIN; INSERT ...; SAVEPOINT sp1; DELETE ...; ROLLBACK TO sp1; COMMIT;`
 
 ---
 
 ## Q13. What is a transaction? Name its states.
 
-1. **Definition:** A **transaction** is a single **logical unit of work** made up of one or more database operations (read, insert, update, delete) that must succeed or fail together.
-2. **Example:** Transferring money from Account A to Account B (debit A, then credit B) is one transaction.
-3. **State 1 — Active:** The initial state where the transaction is currently **executing** its SQL operations.
-4. **State 2 — Partially Committed:** The last statement has executed, and results are still in **memory** (not yet permanently written to disk).
-5. **State 3 — Failed:** Normal execution cannot continue due to a **hardware crash, software error, or constraint violation**.
-6. **State 4 — Aborted:** The transaction has been **rolled back** to undo all changes and restore the database to its prior consistent state.
-7. **State 5 — Committed:** All changes are **permanently saved** to the database and cannot be rolled back.
-8. **State 6 — Terminated:** The final state after the transaction finishes (either from Committed or Aborted) and leaves the system.
+1. **Definition:** A single **unit of work** (one or more SQL steps) done together.
+2. **Example:** Bank transfer = debit A + credit B.
+3. **1. Active:** Query is currently **running**.
+4. **2. Partially Committed:** Last step done, still in **RAM** (not on disk yet).
+5. **3. Failed:** Stopped due to **error or crash**.
+6. **4. Aborted:** All changes **rolled back** (undone).
+7. **5. Committed:** Changes **saved permanently** on disk.
+8. **6. Terminated:** Transaction **finished** and closed.
 
 ---
 
 ## Q14. What is database clustering?
 
-1. **Definition:** **Database clustering** is the technique of connecting **multiple database servers (nodes)** together so they work as a **single unified database system**.
-2. **High Availability (HA):** If one server fails, another server automatically takes over (**failover**), reducing downtime to near zero.
-3. **Load Balancing:** Incoming read/write requests are **distributed** across multiple nodes so no single server gets overloaded.
-4. **Data Replication:** Data is **copied/synchronized** across cluster nodes so every node has up-to-date data.
-5. **Scalability:** Makes it easy to handle **more users and traffic** by adding extra nodes (**horizontal scaling**).
-6. **Types:** Common architectures are **Active-Passive** (one works, one waits as backup) and **Active-Active** (all nodes handle requests together).
-7. **Example:** E-commerce apps like Amazon and banking systems use database clustering to stay online 24×7.
+1. **Definition:** Joining **multiple DB servers (nodes)** to act as **one system**.
+2. **Always Online:** If one server fails, another takes over (**failover**).
+3. **Load Balancing:** Shares user requests across **all servers**.
+4. **Replication:** Copies data across nodes so all stay **synced**.
+5. **Scaling:** Easy to add more servers when **traffic grows**.
+6. **Types:** **Active-Passive** (backup waits) and **Active-Active** (all work).
+7. **Example:** Used by banks & Amazon for **24×7 uptime**.
 
 ---
 
@@ -201,61 +200,61 @@
 
 | Partitioning | Sharding |
 | :--- | :--- |
-| **1. Location:** Splits a table inside a **single database server**. | **1. Location:** Splits data across **multiple separate servers**. |
-| **2. Scaling Type:** Improves **single-node performance & management**. | **2. Scaling Type:** Provides true **horizontal scaling** (more CPU/RAM/disk). |
-| **3. Complexity:** **Simpler** to set up and maintain. | **3. Complexity:** **More complex** (routing, rebalancing, cross-shard ops). |
-| **4. Query Routing:** Handled **automatically** by DBMS on one server. | **4. Query Routing:** Requires a **shard key** and routing logic. |
-| **5. Joins & Transactions:** Local joins & ACID transactions are **easy and fast**. | **5. Joins & Transactions:** Cross-shard joins & distributed transactions are **hard and slow**. |
-| **6. Fault Tolerance:** If server crashes, **all partitions** go down. | **6. Fault Tolerance:** If one shard crashes, **other shards keep working**. |
-| **7. Example:** Splitting `Orders` by year on one PostgreSQL server. | **7. Example:** Indian users on Server 1, US users on Server 2. |
+| **1. Server:** **One** database server. | **1. Server:** **Multiple** separate servers. |
+| **2. Goal:** Better **single-server** speed. | **2. Goal:** **Horizontal scaling** (huge data). |
+| **3. Setup:** **Easy** and simple. | **3. Setup:** **Complex** to manage. |
+| **4. Routing:** Automatic by DBMS. | **4. Routing:** Needs a **shard key**. |
+| **5. Joins:** **Easy and fast**. | **5. Joins:** **Slow and hard** across shards. |
+| **6. Failure:** Server down = **all down**. | **6. Failure:** Only **one shard** down. |
+| **7. Example:** `Orders` by year on 1 PC. | **7. Example:** India on Server 1, US on Server 2. |
 
 ---
 
 ## Q16. What is a shard key? Why is its choice important?
 
-1. **Definition:** A **shard key** is the specific column (or set of columns) used to decide **which shard (server)** stores each row of data (e.g., `user_id`, `region`, `order_date`).
-2. **Routing Role:** Every read and write query uses the shard key to jump directly to the **correct shard** instead of searching all servers.
-3. **Avoids Hotspots:** A good shard key spreads data and traffic **evenly** across all shards; a bad key puts too much load on one server (called a **hotspot**).
-4. **Better Performance:** Choosing a column frequently used in `WHERE` queries ensures **single-shard queries**, which are very fast.
-5. **Avoids Costly Cross-Shard Queries:** Poor shard keys force queries to scan **every shard** (scatter-gather), making them slow.
-6. **Hard to Change Later:** Changing a shard key after data grows to terabytes requires **massive data migration and downtime**.
-7. **Example:** `country` can cause skew if 90% of users are from one country; `user_id` with hash sharding gives a much more **balanced distribution**.
+1. **Definition:** Column used to decide **which server (shard)** stores each row.
+2. **Fast Lookup:** Sends queries directly to the **right shard**.
+3. **Even Load:** Good key spreads data **evenly** (no server overload).
+4. **Avoids Hotspots:** Bad key dumps too much traffic on **one shard**.
+5. **Fast Queries:** Avoids scanning **all shards** at once.
+6. **Hard to Change:** Changing it later needs **huge data migration**.
+7. **Example:** `user_id` is balanced; `country` can be skewed.
 
 ---
 
 ## Q17. Name the types of partitioning (range, list, hash) with one line each.
 
-1. **Purpose:** Partitioning divides a large table into smaller, faster, and easier-to-manage pieces called **partitions**.
-2. **Range Partitioning:** Splits rows based on a **continuous range of values** (such as dates or numbers), e.g., `Orders` split by year `2024`, `2025`, `2026`.
-3. **List Partitioning:** Splits rows based on a **fixed list of specific values**, e.g., `Customers` split by region `('North', 'South')` and `('East', 'West')`.
-4. **Hash Partitioning:** Applies a **hash function** to a column value and distributes rows **evenly** across partitions using the remainder (`modulus`).
-5. **Range Best For:** Time-series data, logs, and easy archiving/dropping of old data.
-6. **List Best For:** Categorical data like country, department, or status.
-7. **Hash Best For:** Evenly balancing load when there is no natural range or category (e.g., `user_id`).
+1. **Meaning:** Splitting a big table into smaller, faster parts (**partitions**).
+2. **Range:** Splits by **value range** (dates/numbers) — e.g., `2024`, `2025`, `2026`.
+3. **List:** Splits by **fixed list** of values — e.g., `('North', 'South')`.
+4. **Hash:** Splits **evenly** using a **hash function** (`hash % N`).
+5. **Use Range For:** Time/date logs & easy deletion of old data.
+6. **Use List For:** Fixed groups like country, city, or status.
+7. **Use Hash For:** Balancing load evenly (e.g., by `user_id`).
 
 ---
 
 ## Q18. What is PostgreSQL? Name two of its key features.
 
-1. **Definition:** **PostgreSQL** is a powerful, **open-source, object-relational database management system (ORDBMS)** known for reliability, data integrity, and SQL standards compliance.
-2. **License:** It is completely **free** to use, modify, and distribute under the permissive PostgreSQL License.
-3. **Platform Support:** Runs on all major operating systems (Windows, Linux, macOS).
-4. **Key Feature 1 — ACID & MVCC:** Fully **ACID compliant** and uses **MVCC** (Multi-Version Concurrency Control) so readers never block writers and writers never block readers.
-5. **Key Feature 2 — Rich Data Types & Extensibility:** Supports `JSONB`, arrays, geometric types, custom functions, and powerful **extensions** like **PostGIS** (for maps/GPS).
-6. **Other Features:** Also supports advanced indexing (`GIN`, `GiST`, `BRIN`), window functions, CTEs, and declarative partitioning.
-7. **Usage:** Widely used in web apps, fintech, analytics, and geospatial applications.
+1. **Definition:** Free, **open-source object-relational database (ORDBMS)**.
+2. **Cost:** Completely **free** under PostgreSQL License.
+3. **OS Support:** Works on **Windows, Linux, macOS**.
+4. **Feature 1 — ACID & MVCC:** Safe transactions; **readers don't block writers**.
+5. **Feature 2 — Advanced Data Types:** Supports **`JSONB`, arrays, and extensions** (e.g., `PostGIS`).
+6. **Other Extras:** Supports CTEs, window functions, `GIN`/`GiST` indexes, partitioning.
+7. **Used In:** Web apps, banking, maps, and analytics.
 
 ---
 
 ## Q19. State the purpose of VACUUM in PostgreSQL.
 
-1. **Why It Is Needed:** Due to **MVCC**, when a row is updated or deleted in PostgreSQL, the old version (**dead tuple**) is not removed immediately—it stays on disk.
-2. **Reclaims Disk Space:** `VACUUM` removes dead tuples and marks that space **available for reuse** by future inserts/updates.
-3. **Prevents Table Bloat:** Stops tables and indexes from growing unnecessarily huge over time.
-4. **Prevents Transaction ID Wraparound:** Freezes old transaction IDs so PostgreSQL does not hit the 32-bit transaction ID limit and shut down.
-5. **Updates Optimizer Statistics:** `VACUUM ANALYZE` refreshes table statistics so the query planner chooses **faster execution plans**.
-6. **Improves Index Scans:** Updates the **Visibility Map**, enabling faster **Index-Only Scans**.
-7. **Automatic Operation:** PostgreSQL runs **`autovacuum`** automatically in the background; `VACUUM FULL` shrinks the file back to the OS (but locks the table).
+1. **Why Needed:** Updates/deletes leave old unused rows (**dead tuples**) on disk.
+2. **Frees Space:** Marks dead tuple space **ready to reuse**.
+3. **Stops Bloat:** Keeps table size from **growing huge**.
+4. **Prevents ID Wraparound:** Freezes old transaction IDs so DB **never stops**.
+5. **Fresh Stats:** `VACUUM ANALYZE` helps optimizer pick **faster plans**.
+6. **Faster Indexes:** Updates **Visibility Map** for faster scans.
+7. **Auto Mode:** **`autovacuum`** runs automatically in the background.
 
 ---
 
@@ -263,60 +262,60 @@
 
 | JSON | JSONB |
 | :--- | :--- |
-| **1. Storage Format:** Stored as **exact plain text**. | **1. Storage Format:** Stored in **decomposed binary format**. |
-| **2. Insert Speed:** **Faster** to insert (no parsing conversion). | **2. Insert Speed:** **Slightly slower** to insert (converts to binary). |
-| **3. Query Speed:** **Slower** (re-parses text on every query). | **3. Query Speed:** **Much faster** (already parsed). |
-| **4. GIN Indexing:** **Not directly supported**. | **4. GIN Indexing:** **Fully supported** (very fast key/value search). |
-| **5. Spaces & Key Order:** **Preserves** whitespace, key order, and duplicate keys. | **5. Spaces & Key Order:** **Removes** whitespace; ignores order; keeps **last duplicate key**. |
-| **6. Operators:** Basic JSON extraction operators only. | **6. Operators:** Supports extra operators like **`@>`** (contains) & **`?`** (key exists). |
-| **7. Recommendation:** Use only if exact raw text order must be kept. | **7. Recommendation:** **Recommended** for almost all real-world apps. |
+| **1. Storage:** Plain **text**. | **1. Storage:** Fast **binary** format. |
+| **2. Insert Speed:** **Faster**. | **2. Insert Speed:** Slightly **slower**. |
+| **3. Query Speed:** **Slower** (re-parses). | **3. Query Speed:** **Much faster**. |
+| **4. GIN Index:** **No**. | **4. GIN Index:** **Yes** (fast search). |
+| **5. Spaces & Order:** **Keeps** exact text/order. | **5. Spaces & Order:** **Removes** spaces; drops duplicates. |
+| **6. Operators:** Basic only. | **6. Operators:** Extra (`@>`, `?`). |
+| **7. Best Choice:** Raw text only. | **7. Best Choice:** **Recommended** for apps. |
 
 ---
 
 ## Q21. Name four index types supported by PostgreSQL.
 
-1. **Purpose:** PostgreSQL provides multiple index types because different data types and query patterns need different search structures.
-2. **B-tree Index (Default):** Best for **equality (`=`)** and **range (`<`, `>`, `BETWEEN`)** queries on numbers, strings, and dates.
-3. **Hash Index:** Optimized **only for simple equality (`=`)** comparisons; does not support range queries.
-4. **GIN (Generalized Inverted Index):** Best for **composite/multi-value data** such as `JSONB`, **arrays**, and **full-text search**.
-5. **GiST (Generalized Search Tree):** Used for **complex data** like geometric shapes, maps (**PostGIS**), ranges, and nearest-neighbor searches.
-6. **Bonus — BRIN (Block Range Index):** Very tiny index suited for **huge, naturally sorted tables** (like timestamped logs).
+1. **Why Many Types?** Different data needs different fast-search methods.
+2. **1. B-tree (Default):** Best for **`=`, `<`, `>`, `BETWEEN`** on numbers/text/dates.
+3. **2. Hash:** Only for simple **equality (`=`)** checks.
+4. **3. GIN:** Best for **`JSONB`, arrays, and full-text search**.
+5. **4. GiST:** Best for **maps/shapes (`PostGIS`)** and ranges.
+6. **Bonus — BRIN:** Tiny index for **huge sorted tables** (e.g., logs by date).
 
 ---
 
 ## Q22. State the purpose of EXPLAIN ANALYZE in PostgreSQL.
 
-1. **Definition:** `EXPLAIN ANALYZE` is a diagnostic command that shows the **execution plan** of a SQL query **and actually runs it** to report real performance timings.
-2. **Difference from EXPLAIN:** Plain `EXPLAIN` only shows **estimated** cost and rows; `EXPLAIN ANALYZE` shows **both estimated and actual** execution time and row counts.
-3. **Shows Scan Type:** Tells whether PostgreSQL used a **Seq Scan** (full table scan), **Index Scan**, or **Bitmap Scan**.
-4. **Shows Join Method:** Reveals the join strategy chosen (Nested Loop, Hash Join, or Merge Join).
-5. **Finds Bottlenecks:** Helps identify **slow steps**, missing indexes, or inaccurate row estimates causing bad plans.
-6. **Measures Total Time:** Displays **`Planning Time`** and **`Execution Time`** in milliseconds.
-7. **Safety Note:** Since it **actually executes** the query, wrap `DELETE`/`UPDATE` inside `BEGIN; EXPLAIN ANALYZE ...; ROLLBACK;`.
+1. **Definition:** Shows the query **execution plan AND real run time**.
+2. **vs EXPLAIN:** `EXPLAIN` = **estimate only**; `EXPLAIN ANALYZE` = **actually runs** it.
+3. **Scan Type:** Shows **Seq Scan** vs **Index Scan**.
+4. **Join Type:** Shows **Nested Loop**, **Hash Join**, or **Merge Join**.
+5. **Finds Slow Spots:** Helps spot **missing indexes** or bottlenecks.
+6. **Timing:** Prints **`Planning Time`** and **`Execution Time`** (ms).
+7. **Safety:** Wrap `DELETE`/`UPDATE` in `BEGIN; ... ROLLBACK;`!
 
 ---
 
 ## Q23. Define microservices architecture.
 
-1. **Definition:** **Microservices architecture** is a software design style that builds an application as a collection of **small, independent, loosely coupled services**.
-2. **Single Responsibility:** Each service handles **one specific business function** (e.g., User Service, Order Service, Payment Service).
-3. **Independent Deployment:** Every service can be **developed, tested, deployed, and updated separately** without restarting the whole app.
-4. **Independent Scaling:** Heavy services (like Search or Checkout) can be scaled independently without scaling the entire application.
-5. **Own Database:** Each microservice typically owns its **own database** (**Database-per-Service** pattern) to stay decoupled.
-6. **Communication:** Services talk to each other over the network using lightweight APIs (**REST/gRPC**) or **message brokers** (Kafka, RabbitMQ).
-7. **Fault Isolation:** If one service crashes (e.g., Notification Service), the rest of the system (like Login or Checkout) keeps working.
+1. **Definition:** App built as **many small, independent services**.
+2. **One Job Each:** e.g., `User`, `Order`, `Payment` services.
+3. **Separate Deploy:** Update **one service** without restarting the whole app.
+4. **Separate Scale:** Scale **only busy services** (e.g., Checkout).
+5. **Own Database:** Each service has its **own DB** (*Database-per-Service*).
+6. **Talks Via:** **REST/gRPC** APIs or **Kafka/RabbitMQ**.
+7. **Fault Isolation:** One service crashes ≠ whole app crashes.
 
 ---
 
 ## Q24. What is the role of an API gateway?
 
-1. **Definition:** An **API gateway** is a **single entry point** that sits between external clients (web/mobile apps) and backend microservices.
-2. **Request Routing:** Receives client requests and forwards them to the **correct microservice** (e.g., `/orders` → Order Service).
-3. **Authentication & Security:** Checks login tokens (JWT/OAuth), enforces permissions, and blocks unauthorized traffic in one central place.
-4. **Rate Limiting:** Limits the number of requests per user/IP to prevent abuse, overload, or DDoS attacks.
-5. **Load Balancing:** Spreads incoming traffic evenly across multiple instances of a microservice.
-6. **Protocol Translation & Aggregation:** Converts client requests and can **combine data** from multiple microservices into one response.
-7. **Logging & Monitoring:** Centrally records request logs, metrics, and errors for easier debugging.
+1. **Definition:** **Single front door** between users and all microservices.
+2. **Routing:** Sends `/orders` to Order Service, `/users` to User Service.
+3. **Security:** Checks **login tokens (JWT)** in one place.
+4. **Rate Limiting:** Blocks spam/too many requests.
+5. **Load Balancing:** Spreads traffic across healthy servers.
+6. **Combine Data:** Merges results from multiple services into one reply.
+7. **Logging:** Records all request logs and errors centrally.
 
 ---
 
@@ -324,13 +323,13 @@
 
 | Monolithic Architecture | Microservices Architecture |
 | :--- | :--- |
-| **1. Structure:** Built as **one single combined unit/codebase**. | **1. Structure:** Split into **many small independent services**. |
-| **2. Deployment:** Tiny change needs **redeploying the whole app**. | **2. Deployment:** **Only the changed service** is redeployed. |
-| **3. Scaling:** Scales the **entire application** together. | **3. Scaling:** Scales **only busy services** independently. |
-| **4. Database:** Uses **one single shared database**. | **4. Database:** Uses **separate DB per service** (*Database-per-Service*). |
-| **5. Fault Tolerance:** One major bug can crash the **entire app**. | **5. Fault Tolerance:** Failure is **isolated** to one service. |
-| **6. Tech Stack:** Usually **one language/framework**. | **6. Tech Stack:** **Different languages/DBs** allowed per service. |
-| **7. Best For:** Small apps, startups, simple MVPs. | **7. Best For:** Large teams & high-traffic apps (Amazon, Netflix). |
+| **1. Structure:** **One single** big app. | **1. Structure:** **Many small** services. |
+| **2. Deploy:** Redeploy **whole app**. | **2. Deploy:** Deploy **only 1 service**. |
+| **3. Scaling:** Scale **everything** together. | **3. Scaling:** Scale **only busy** service. |
+| **4. Database:** **One shared** DB. | **4. Database:** **Separate DB** per service. |
+| **5. Failure:** Bug can crash **whole app**. | **5. Failure:** Stays inside **one service**. |
+| **6. Tech Stack:** Usually **one** language. | **6. Tech Stack:** **Many** languages allowed. |
+| **7. Best For:** Small apps / startups. | **7. Best For:** Big teams / huge traffic. |
 
 ---
 
@@ -338,13 +337,13 @@
 
 | Super Key | Candidate Key |
 | :--- | :--- |
-| **1. Definition:** Any set of attributes that **uniquely identifies** a row. | **1. Definition:** A **minimal super key** with no extra attributes. |
-| **2. Extra Attributes:** **May contain** unnecessary attributes. | **2. Extra Attributes:** Contains **no redundant** attributes. |
-| **3. Relationship:** Not every super key is a candidate key. | **3. Relationship:** **Every candidate key is a super key**. |
-| **4. Removing an Attribute:** May **still** remain unique after removing extras. | **4. Removing an Attribute:** **Breaks uniqueness** if any attribute is removed. |
-| **5. Count:** Usually **more** super keys than candidate keys. | **5. Count:** **Fewer** candidate keys. |
-| **6. Purpose:** Broad set of unique identifiers. | **6. Purpose:** Pool from which the **Primary Key** is chosen. |
-| **7. Example (`Student(roll, email, name)`):** `{roll, name}`, `{roll, email}`, `{roll, email, name}`. | **7. Example (`Student(roll, email, name)`):** `{roll}` and `{email}` only. |
+| **1. Definition:** Any set that **uniquely identifies** a row. | **1. Definition:** **Smallest (minimal)** super key. |
+| **2. Extra Columns:** **Can have** extra columns. | **2. Extra Columns:** **No** extra columns. |
+| **3. Rule:** Not all super keys are candidate keys. | **3. Rule:** **Every** candidate key is a super key. |
+| **4. Remove 1 Col:** May **still** stay unique. | **4. Remove 1 Col:** **Loses** uniqueness. |
+| **5. Count:** Usually **more**. | **5. Count:** Usually **fewer**. |
+| **6. Use:** Broad unique identifier set. | **6. Use:** Used to pick the **Primary Key**. |
+| **7. Example (`roll, email, name`):** `{roll, name}`, `{roll, email}`. | **7. Example (`roll, email, name`):** `{roll}`, `{email}`. |
 
 ---
 
@@ -352,128 +351,125 @@
 
 | Primary Key (PK) | Foreign Key (FK) |
 | :--- | :--- |
-| **1. Role:** Uniquely identifies rows in **its own table**. | **1. Role:** Links to the **PK of another table**. |
-| **2. NULL Values:** **Cannot** contain `NULL`. | **2. NULL Values:** **Can** contain `NULL` (unless `NOT NULL` set). |
-| **3. Duplicates:** Must be **strictly unique** (no duplicates). | **3. Duplicates:** **Duplicates allowed**. |
-| **4. Count per Table:** **Only 1** per table. | **4. Count per Table:** **Multiple** allowed per table. |
-| **5. Integrity Type:** Ensures **entity integrity**. | **5. Integrity Type:** Ensures **referential integrity**. |
-| **6. Auto-Index:** Automatically creates a **unique index**. | **6. Auto-Index:** Usually **not** auto-indexed by default. |
-| **7. Example:** `dept_id` in `Department` table. | **7. Example:** `dept_id` in `Employee` table. |
+| **1. Job:** Uniquely identifies rows in **own table**. | **1. Job:** Links to **PK of another table**. |
+| **2. NULL?:** **No `NULL`** allowed. | **2. NULL?:** **`NULL` allowed**. |
+| **3. Duplicates?:** **No duplicates**. | **3. Duplicates?:** **Duplicates allowed**. |
+| **4. Count:** **Only 1** per table. | **4. Count:** **Many** per table. |
+| **5. Integrity:** **Entity** integrity. | **5. Integrity:** **Referential** integrity. |
+| **6. Auto-Index:** **Yes**, created automatically. | **6. Auto-Index:** Usually **No**. |
+| **7. Example:** `dept_id` in `Department`. | **7. Example:** `dept_id` in `Employee`. |
 
 ---
 
 ## Q28. What is cardinality in the ER model? Name its types.
 
-1. **Definition:** **Cardinality** (cardinality ratio) specifies the **maximum number of entities** of one entity set that can be associated with an entity of another entity set through a relationship.
-2. **Purpose:** It defines real-world business rules and helps decide where **foreign keys** or **junction tables** go during table conversion.
-3. **Type 1 — One-to-One (1:1):** One entity in A connects to **at most one** entity in B, and vice versa (e.g., `Person` — `Passport`).
-4. **Type 2 — One-to-Many (1:N):** One entity in A connects to **many** entities in B, but one in B connects to **only one** in A (e.g., `Department` — `Employee`).
-5. **Type 3 — Many-to-One (N:1):** Many entities in A connect to **one** entity in B (e.g., `Student` — `College`).
-6. **Type 4 — Many-to-Many (M:N):** Many entities in A connect to **many** entities in B (e.g., `Student` — `Course`).
-7. **Notation:** Shown using `1`, `N`, `M` labels on the lines connecting entities to the relationship diamond.
+1. **Definition:** Shows **how many** rows of one table can link to another.
+2. **Use:** Helps place **foreign keys** and **junction tables** correctly.
+3. **1. One-to-One (`1:1`):** 1 links to 1 (e.g., `Person` — `Passport`).
+4. **2. One-to-Many (`1:N`):** 1 links to many (e.g., `Dept` — `Employees`).
+5. **3. Many-to-One (`N:1`):** Many link to 1 (e.g., `Students` — `College`).
+6. **4. Many-to-Many (`M:N`):** Many link to many (e.g., `Students` — `Courses`).
+7. **Symbol:** Written as `1`, `N`, `M` on lines beside the diamond.
 
 ---
 
 ## Q29. What is a partial dependency? Give an example.
 
-1. **Definition:** A **partial dependency** happens when a **non-prime attribute** depends on **only a part (proper subset)** of a composite candidate key, instead of the **whole** key.
-2. **When It Occurs:** It can happen **only** when the table has a **composite primary/candidate key** (2 or more columns).
-3. **Problem:** Causes **data redundancy** and update/insert/delete anomalies.
-4. **Normal Form Violated:** Partial dependency violates **2NF (Second Normal Form)**.
-5. **Example Table:** `Enrollment(student_id, course_id, student_name, marks)` where **`(student_id, course_id)`** is the composite primary key.
-6. **Partial FD:** **`student_id → student_name`** is a partial dependency because `student_name` depends only on `student_id`, not on `course_id` (`marks` depends on the whole key).
-7. **How to Fix:** Split into `Student(student_id, student_name)` and `Enrollment(student_id, course_id, marks)`.
+1. **Definition:** A non-key column depends on **only part** of a composite key.
+2. **When?:** Happens **only** with a **2+ column primary key**.
+3. **Problem:** Causes **duplicate data** and update errors.
+4. **Violates:** Breaks **2NF**.
+5. **Example Table:** `Enroll(student_id, course_id, student_name, marks)` with PK `(student_id, course_id)`.
+6. **Partial FD:** `student_id → student_name` (does not need `course_id`!).
+7. **Fix:** Split into `Student(student_id, student_name)` and `Enroll(student_id, course_id, marks)`.
 
 ---
 
 ## Q30. What is a transitive dependency? Give an example.
 
-1. **Definition:** A **transitive dependency** occurs when a **non-prime attribute** depends on the primary key **indirectly through another non-prime attribute**.
-2. **Pattern:** If **`A → B`** and **`B → C`**, then **`A → C`** is a transitive dependency (where `A` is the key, and `B`, `C` are non-prime attributes).
-3. **Problem:** Causes repeated data and **update, insert, and delete anomalies**.
-4. **Normal Form Violated:** Transitive dependency violates **3NF (Third Normal Form)**.
-5. **Example Table:** `Employee(emp_id, emp_name, dept_id, dept_name)` with PK `emp_id`.
-6. **Transitive FD:** `emp_id → dept_id` and `dept_id → dept_name`, so **`emp_id → dept_name`** is transitive (`dept_name` depends on non-key `dept_id`).
-7. **How to Fix:** Split into `Employee(emp_id, emp_name, dept_id)` and `Department(dept_id, dept_name)`.
+1. **Definition:** A non-key column depends on PK **through another non-key column**.
+2. **Pattern:** **`A → B`** and **`B → C`**, so **`A → C`**.
+3. **Problem:** Causes **repeated data** and anomalies.
+4. **Violates:** Breaks **3NF**.
+5. **Example Table:** `Emp(emp_id, name, dept_id, dept_name)` with PK `emp_id`.
+6. **Transitive FD:** `emp_id → dept_id → dept_name` (`dept_name` depends on `dept_id`).
+7. **Fix:** Split into `Emp(emp_id, name, dept_id)` and `Dept(dept_id, dept_name)`.
 
 ---
 
 ## Q31. State the condition for BCNF. How does it differ from 3NF?
 
-> **BCNF Condition:** A relation is in **BCNF** if for every non-trivial functional dependency **`X → Y`**, **`X` MUST be a super key**.
+> **BCNF Rule:** For every non-trivial FD **`X → Y`**, **`X` MUST be a super key**.
 
 | 3NF | BCNF |
 | :--- | :--- |
-| **1. Condition (`X → Y`):** `X` is a super key **OR** `Y` is a **prime attribute**. | **1. Condition (`X → Y`):** **`X` MUST be a super key** (no exception). |
-| **2. Strictness:** Less strict than BCNF. | **2. Strictness:** **Stricter** than 3NF (every BCNF is 3NF). |
-| **3. Prime Attribute Rule:** Allows non-super-key LHS if RHS is **prime**. | **3. Prime Attribute Rule:** **Does not allow** non-super-key LHS at all. |
-| **4. Dependency Preservation:** **Always** dependency-preserving. | **4. Dependency Preservation:** **May lose** some functional dependencies. |
-| **5. Lossless Join:** **Always** lossless. | **5. Lossless Join:** **Always** lossless. |
-| **6. Redundancy:** May still keep small FD-based redundancy. | **6. Redundancy:** Removes **all** FD-based redundancy. |
+| **1. Rule (`X → Y`):** `X` is super key **OR** `Y` is **prime**. | **1. Rule (`X → Y`):** `X` **MUST** be a super key. |
+| **2. Strictness:** Less strict. | **2. Strictness:** **Stricter** than 3NF. |
+| **3. Prime Exception:** **Allowed**. | **3. Prime Exception:** **Not allowed**. |
+| **4. Keeps All FDs?:** **Always Yes**. | **4. Keeps All FDs?:** **Sometimes No**. |
+| **5. Lossless Join?:** **Always Yes**. | **5. Lossless Join?:** **Always Yes**. |
+| **6. Redundancy:** Small chance remains. | **6. Redundancy:** **Zero** FD redundancy. |
 
 ---
 
 ## Q32. What is a lossless-join decomposition?
 
-1. **Definition:** A decomposition of table `R` into `R1` and `R2` is **lossless-join** if joining them back using a **natural join (`R1 ⋈ R2`)** gives back the **exact original table `R`** with **no extra (spurious/fake) rows** and **no missing rows**.
-2. **Formula:** `R1 ⋈ R2 = R` (not a superset containing wrong tuples).
-3. **Why It Matters:** Without lossless join, querying combined data produces **false combinations** of rows, corrupting query results.
-4. **Condition for Binary Split:** Decomposition of `R` into `(R1, R2)` is lossless **if and only if** the common attributes **`(R1 ∩ R2)` form a super key** of either `R1` or `R2`.
-5. **Simple Example:** `Emp(emp_id, name, dept_id, dept_name)` split into `R1(emp_id, name, dept_id)` and `R2(dept_id, dept_name)` is **lossless** because `R1 ∩ R2 = {dept_id}` is the primary key of `R2`.
-6. **Bad Example:** Splitting on a non-unique column like `city` causes fake matches between unrelated rows (**lossy join**).
-7. **Guarantee:** Always mandatory during normalization (both 3NF and BCNF guarantee lossless-join).
+1. **Definition:** Joining split tables back gives the **exact original table** (`R1 ⋈ R2 = R`).
+2. **No Fake Rows:** Zero extra (**spurious**) rows and zero lost rows.
+3. **Why Needed:** Wrong joins give **wrong query answers**.
+4. **Rule:** Common column **`(R1 ∩ R2)`** must be a **super key** of `R1` or `R2`.
+5. **Good Example:** `Emp(emp_id, name, dept_id)` + `Dept(dept_id, dept_name)` (`dept_id` is PK of `Dept`).
+6. **Bad Example:** Splitting on non-unique `city` creates **fake pairs** (lossy).
+7. **Guarantee:** Always true in **3NF and BCNF**.
 
 ---
 
 ## Q33. What is dependency preservation in decomposition?
 
-1. **Definition:** A decomposition of `R` into `R1, R2, ..., Rn` is **dependency-preserving** if **every functional dependency (FD)** in the original set `F` can be checked **inside a single decomposed table** (or derived from their union) **without joining tables**.
-2. **Formula:** The union of FDs projected onto each sub-table has the same closure as `F`: **`(F1 ∪ F2 ∪ ... ∪ Fn)+ = F+`**.
-3. **Why It Matters:** Checking constraints during `INSERT`/`UPDATE` becomes **fast**, because the database does **not** need expensive multi-table joins.
-4. **Example:** If `R(A, B, C)` has `A → B` and `B → C`, splitting into `R1(A, B)` and `R2(B, C)` **preserves both FDs** (`A → B` in `R1`, `B → C` in `R2`).
-5. **Non-Preserving Example:** Splitting the same table into `R1(A, B)` and `R2(A, C)` **loses** `B → C`, because `B` and `C` are no longer in the same table.
-6. **3NF vs BCNF:** **3NF** always guarantees dependency preservation; **BCNF** sometimes has to sacrifice it to achieve stricter normalization.
+1. **Definition:** Every FD rule can be checked inside **one split table** (no join needed).
+2. **Formula:** **`(F1 ∪ F2 ∪ ... ∪ Fn)+ = F+`**.
+3. **Why Needed:** Fast `INSERT`/`UPDATE` checks without slow joins.
+4. **Good Example:** `R(A,B,C)` with `A→B, B→C` → `R1(A,B)` + `R2(B,C)` (**both kept**).
+5. **Bad Example:** `R1(A,B)` + `R2(A,C)` (**loses `B→C`**).
+6. **3NF vs BCNF:** **3NF always** preserves FDs; **BCNF may not**.
 
 ---
 
 ## Q34. List the steps of query processing.
 
-1. **Definition:** **Query processing** is the series of steps a DBMS follows to convert a user's high-level SQL query into low-level operations and return the result.
-2. **Step 1 — Parsing:** Checks SQL **syntax** (grammar) and verifies that table names, column names, and user permissions exist in the **data dictionary (catalog)**.
-3. **Step 2 — Translation:** Converts the validated SQL query into an internal tree/representation called **relational algebra expression**.
-4. **Step 3 — Query Optimization:** Generates multiple equivalent execution plans, estimates their **cost** (disk I/O, CPU, rows), and picks the **fastest/cheapest plan**.
-5. **Step 4 — Query Execution Plan Generation:** Creates the final step-by-step instructions (e.g., Index Scan → Hash Join → Sort).
-6. **Step 5 — Evaluation / Execution:** The **execution engine** runs the plan on actual database files/buffer pool and returns the final rows to the user.
+1. **Meaning:** How DBMS turns SQL text into final answer rows.
+2. **1. Parsing:** Checks **syntax** and confirms tables/columns exist.
+3. **2. Translation:** Converts SQL into **relational algebra**.
+4. **3. Optimization:** Picks the **fastest, lowest-cost** plan.
+5. **4. Plan Generation:** Builds step-by-step instructions (Scan → Join → Sort).
+6. **5. Execution:** Runs the plan on disk/RAM and **returns rows**.
 
 ---
 
 ## Q35. What is query optimization? Why is it needed?
 
-1. **Definition:** **Query optimization** is the process of choosing the **most efficient (lowest-cost) execution plan** among many possible ways to run a SQL query.
-2. **Same Result, Different Speeds:** A single SQL query can be executed in many ways (different join orders, index vs table scan), all returning the **same answer**, but with huge speed differences.
-3. **Saves Time:** Reduces **response time** from minutes or hours down to milliseconds.
-4. **Reduces Resource Usage:** Minimizes **disk I/O, CPU usage, memory, and network traffic**.
-5. **Better Concurrency:** Faster queries release **locks sooner**, allowing more users to work smoothly at the same time.
-6. **Uses Statistics:** The **cost-based optimizer** uses table size, indexes, and value distributions to pick the best plan automatically (e.g., filter rows early with `WHERE` before joining).
+1. **Definition:** Picking the **fastest execution plan** out of many options.
+2. **Same Answer:** Different plans give the same rows, at **very different speeds**.
+3. **Saves Time:** Cuts query time from **minutes to milliseconds**.
+4. **Saves Resources:** Uses less **CPU, RAM, and disk I/O**.
+5. **Better Concurrency:** Finishes fast, so **locks release early**.
+6. **How It Decides:** Uses **table stats & indexes** (e.g., filters `WHERE` early).
 
 ---
 
 ## Q36. What is a correlated subquery? Give an example.
 
-1. **Definition:** A **correlated subquery** is an inner query that **depends on a column value from the outer query** to run.
-2. **Execution Behavior:** Unlike a normal subquery (which runs **once**), a correlated subquery runs **once for every row** processed by the outer query.
-3. **Cannot Run Alone:** You cannot execute the inner query by itself because it refers to an alias/column of the outer query.
-4. **Common Operators:** Often used with **`EXISTS`**, **`NOT EXISTS`**, or comparison operators (`>`, `=`, `<`).
-5. **Performance Note:** Can be **slow** on very large tables unless properly indexed or rewritten as a `JOIN` / window function.
-6. **Example (employees earning more than their own department's average):**
+1. **Definition:** Inner query that **uses a column from the outer query**.
+2. **Runs:** **Once per row** of the outer query (normal subquery runs once total).
+3. **Alone?:** **Cannot** run by itself.
+4. **Common With:** `EXISTS`, `NOT EXISTS`, `>`, `=`.
+5. **Speed:** Can be **slow** without indexes.
+6. **Example (salary > own dept average):**
    ```sql
    SELECT name, salary FROM Employee e
-   WHERE salary > (
-       SELECT AVG(salary) FROM Employee e2
-       WHERE e2.dept_id = e.dept_id
-   );
+   WHERE salary > (SELECT AVG(salary) FROM Employee e2 WHERE e2.dept_id = e.dept_id);
    ```
-7. **Link:** Here `e2.dept_id = e.dept_id` connects the inner query to the current row of the outer query.
+7. **Key Link:** `e2.dept_id = e.dept_id` connects inner to outer.
 
 ---
 
@@ -481,36 +477,36 @@
 
 | IN | EXISTS |
 | :--- | :--- |
-| **1. What It Checks:** Compares column against a **list or subquery values**. | **1. What It Checks:** Checks if subquery returns **at least one row** (`TRUE`/`FALSE`). |
-| **2. Stop Behavior:** Usually scans the **full list/subquery**. | **2. Stop Behavior:** **Stops early** on the first matching row. |
-| **3. Subquery Type:** Mostly used with **non-correlated** subqueries. | **3. Subquery Type:** Mostly used with **correlated** subqueries. |
-| **4. NULL Handling:** **`NOT IN`** breaks if subquery has **any `NULL`**. | **4. NULL Handling:** **`NOT EXISTS`** handles `NULL`s **safely**. |
-| **5. Performance:** Faster when **subquery result is small**. | **5. Performance:** Faster when **subquery table is large** & indexed. |
-| **6. SELECT Column:** Needs a **specific column** (`SELECT dept_id`). | **6. SELECT Column:** Ignores column (`SELECT 1` is enough). |
-| **7. Example:** `WHERE dept_id IN (SELECT dept_id FROM Dept)` | **7. Example:** `WHERE EXISTS (SELECT 1 FROM Emp e WHERE e.dept_id = d.dept_id)` |
+| **1. Checks:** Matches a **list / values**. | **1. Checks:** **At least 1 row** exists (`TRUE`/`FALSE`). |
+| **2. Stop Rule:** Scans **full list**. | **2. Stop Rule:** **Stops** at first match. |
+| **3. Type:** Mostly **non-correlated**. | **3. Type:** Mostly **correlated**. |
+| **4. NULLs:** **`NOT IN`** breaks on `NULL`! | **4. NULLs:** **`NOT EXISTS`** is safe. |
+| **5. Faster When:** Subquery result is **small**. | **5. Faster When:** Subquery table is **large**. |
+| **6. SELECT:** Needs a **column** (`dept_id`). | **6. SELECT:** Anything (`SELECT 1`). |
+| **7. Example:** `dept_id IN (SELECT dept_id ...)` | **7. Example:** `EXISTS (SELECT 1 ... WHERE ...)` |
 
 ---
 
 ## Q38. What is a composite index? When is it useful?
 
-1. **Definition:** A **composite index** (multi-column index) is a single index created on **two or more columns together**, e.g., `CREATE INDEX idx_dept_sal ON Employee(dept_id, salary);`.
-2. **Order Matters (Leftmost Prefix Rule):** The index works best when queries filter using the **leading (first) column** (e.g., `dept_id`, or `dept_id` AND `salary`).
-3. **When Not Used:** Querying only the **second column** (`salary` alone) usually **cannot** efficiently use `(dept_id, salary)` in a standard B-tree.
-4. **Useful Case 1 — Multi-Condition WHERE:** Speeds up queries like `WHERE dept_id = 10 AND salary > 50000`.
-5. **Useful Case 2 — WHERE + ORDER BY:** Filtering by `dept_id` and sorting by `salary` avoids an extra sort step.
-6. **Useful Case 3 — Covering Index:** If all selected columns are inside the index, the DBMS answers using an **Index-Only Scan** without touching the main table.
-7. **Guideline:** Put the **equality (`=`)** column first and the **range (`<`, `>`)** column last.
+1. **Definition:** One index on **2 or more columns** — e.g., `(dept_id, salary)`.
+2. **Leftmost Rule:** Works best when filtering the **first column** (`dept_id`).
+3. **Not Good For:** Searching **only the 2nd column** (`salary`).
+4. **Use 1:** Multi-condition `WHERE dept_id = 10 AND salary > 50000`.
+5. **Use 2:** `WHERE dept_id = 10 ORDER BY salary` (skips sorting!).
+6. **Use 3:** **Covering index** → answers without opening main table.
+7. **Tip:** Put **`=` column first**, range (`<, >`) column **last**.
 
 ---
 
 ## Q39. What is a deadlock? State one method to handle it.
 
-1. **Definition:** A **deadlock** is a permanent stuck situation where **two or more transactions wait forever** for locks held by each other.
-2. **Simple Example:** Transaction `T1` holds Lock on **Row A** and waits for **Row B**; Transaction `T2` holds Lock on **Row B** and waits for **Row A** — neither can proceed.
-3. **Result:** Without database intervention, both transactions hang indefinitely and block other users.
-4. **Wait-for Graph:** A deadlock exists when there is a **cycle** in the transaction wait-for graph (`T1 → T2 → T1`).
-5. **Method to Handle — Deadlock Detection & Rollback:** The DBMS periodically checks for cycles in the wait-for graph; when found, it picks one transaction as a **victim**, **rolls it back (aborts)**, releases its locks, and lets the other finish.
-6. **Other Methods (for reference):** **Lock timeout** (abort if waiting too long) and **Deadlock prevention** (Wait-Die / Wound-Wait timestamps or locking resources in a fixed order).
+1. **Definition:** Two+ transactions **wait forever** for each other's locks.
+2. **Example:** `T1` holds `A` wants `B`; `T2` holds `B` wants `A`.
+3. **Effect:** Both get **stuck forever** and block other users.
+4. **Sign:** A **cycle** in the **Wait-For Graph** (`T1 → T2 → T1`).
+5. **Handling Method — Detection & Rollback:** Find cycle → abort one **victim** transaction → free its locks.
+6. **Other Methods:** **Lock timeout**, or **Wait-Die / Wound-Wait** prevention.
 
 ---
 
@@ -518,9 +514,9 @@
 
 | Shared Lock (S-Lock) | Exclusive Lock (X-Lock) |
 | :--- | :--- |
-| **1. Purpose:** Used for **reading** data. | **1. Purpose:** Used for **writing/modifying** data. |
-| **2. Multiple Users:** **Multiple transactions** can hold it together. | **2. Multiple Users:** **Only 1 transaction** can hold it at a time. |
-| **3. Compatibility:** **`S + S`** is allowed; `S + X` is blocked. | **3. Compatibility:** Blocks **both `S` and `X`** locks from others. |
-| **4. Access Allowed:** **Read only** (cannot modify). | **4. Access Allowed:** **Both Read and Write**. |
-| **5. SQL Example:** `SELECT ... FOR SHARE;` | **5. SQL Example:** `UPDATE`, `DELETE`, `SELECT ... FOR UPDATE;` |
-| **6. Main Goal:** Safe **parallel reading**. | **6. Main Goal:** Prevents **dirty reads & lost updates**. |
+| **1. Use:** For **reading** data. | **1. Use:** For **writing/changing** data. |
+| **2. Users:** **Many** at the same time. | **2. Users:** **Only 1** at a time. |
+| **3. Rule:** `S + S` **OK**; `S + X` blocked. | **3. Rule:** Blocks **both `S` and `X`**. |
+| **4. Access:** **Read only**. | **4. Access:** **Read + Write**. |
+| **5. SQL:** `SELECT ... FOR SHARE;` | **5. SQL:** `UPDATE`, `DELETE`, `FOR UPDATE`. |
+| **6. Goal:** Safe **parallel reads**. | **6. Goal:** Stop **dirty reads & lost updates**. |
